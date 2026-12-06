@@ -1,0 +1,3402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEIC 620+ 챌린지 아케이드</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121933;
+      --card: #172042;
+      --card-hover: #1d2852;
+      --border: #2a3769;
+      --text: #eef2ff;
+      --muted: #9aa7d1;
+      --primary: #6366f1;
+      --primary-glow: rgba(99, 102, 241, 0.35);
+      --accent: #22d3ee;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --gold: #fbbf24;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top right, #1a2352 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px var(--primary-glow);
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: var(--card-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #4f46e5);
+      border-color: transparent;
+      box-shadow: 0 4px 16px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      background: linear-gradient(135deg, var(--primary), #4f46e5);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #0891b2, #0284c7);
+      border-color: transparent;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      border-color: transparent;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    /* Roadmap strip */
+    .roadmap-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .roadmap-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .roadmap-days {
+      display: grid;
+      grid-template-columns: repeat(14, minmax(46px, 1fr));
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .day-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .day-pill.available {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .day-pill.cleared {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #6ee7b7;
+    }
+
+    .day-pill strong {
+      display: block;
+      font-size: 12px;
+    }
+
+    /* Stage Cards */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .stage-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .stage-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(99, 102, 241, 0.18);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+
+    .badge-rank {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .rank-S { background: rgba(251, 191, 36, 0.2); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.5); }
+    .rank-A { background: var(--success-bg); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .rank-B { background: rgba(34, 211, 238, 0.16); color: var(--accent); border: 1px solid rgba(34, 211, 238, 0.4); }
+    .rank-C { background: var(--warning-bg); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .rank-none { background: rgba(154, 167, 209, 0.1); color: var(--muted); border: 1px solid var(--border); }
+
+    .stage-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 8px;
+      line-height: 1.35;
+    }
+
+    .stage-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .stage-record {
+      background: var(--bg-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+
+    .stage-record strong {
+      color: var(--text);
+    }
+
+    .stage-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .stage-actions .full {
+      grid-column: 1 / -1;
+    }
+
+    /* Quiz Arena */
+    .arena {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .arena-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-pill.combo-hot {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: var(--warning);
+      color: var(--gold);
+      animation: pulse 0.5s ease;
+    }
+
+    .hud-pill.timer-warn {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    .q-number {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .q-prompt {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .blank-chip {
+      display: inline-block;
+      min-width: 72px;
+      border-bottom: 2px dashed var(--accent);
+      color: var(--accent);
+      text-align: center;
+      padding: 0 6px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #1a244b;
+      transform: translateX(3px);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #a7f3d0;
+    }
+
+    .opt-btn.correct .opt-key {
+      background: var(--success);
+      color: #052e16;
+      border-color: transparent;
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #fecaca;
+    }
+
+    .opt-btn.wrong .opt-key {
+      background: var(--danger);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .feedback-box {
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      line-height: 1.65;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+    }
+
+    .feedback-box.ok { border-color: var(--success); background: var(--success-bg); }
+    .feedback-box.bad { border-color: var(--danger); background: var(--danger-bg); }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    code {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: Consolas, monospace;
+      font-size: 0.92em;
+      color: #fde68a;
+    }
+
+    /* Vocab Matching Game */
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .match-col {
+      display: grid;
+      gap: 10px;
+    }
+
+    .match-tile {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 14px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .match-tile:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .match-tile.selected {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--gold);
+    }
+
+    .match-tile.matched {
+      opacity: 0.32;
+      border-color: var(--success);
+      background: var(--success-bg);
+      cursor: default;
+    }
+
+    .match-tile.shake {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    /* Result Summary */
+    .result-hero {
+      text-align: center;
+      padding: 18px 0 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .result-rank {
+      display: inline-block;
+      font-size: 46px;
+      font-weight: 900;
+      padding: 8px 26px;
+      border-radius: 18px;
+      margin-bottom: 10px;
+    }
+
+    .new-record {
+      display: inline-block;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .result-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .metric-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .metric-box .v {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .metric-box .k {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Vocab Table */
+    .search-bar {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .search-bar:focus {
+      border-color: var(--primary);
+    }
+
+    .vocab-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .vocab-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .vocab-word {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .vocab-pos {
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+
+    .vocab-meaning {
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .vocab-ex {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .star-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 5px 9px;
+      cursor: pointer;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .star-btn.starred {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e293b;
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      z-index: 99;
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .match-board { grid-template-columns: 1fr; }
+      .q-prompt { font-size: 16px; }
+    }
+
+    /* Study Guide & LC Listening */
+    .strategy-banner {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(34, 211, 238, 0.12));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .guide-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .guide-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .guide-header {
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .guide-header:hover {
+      background: var(--card-hover);
+    }
+
+    .guide-body {
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .guide-card.open .guide-body {
+      display: block;
+    }
+
+    .guide-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 14px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .rule-ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 13.5px;
+    }
+
+    .phrase-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .mini-check-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .lc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .lc-select {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .audio-bar {
+      background: linear-gradient(135deg, #1a234a, #162040);
+      border: 1px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .script-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 13px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .speaker-tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-right: 6px;
+      background: rgba(99, 102, 241, 0.25);
+      color: #c7d2fe;
+    }
+
+    /* Stage Preview Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 860px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-soft);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-soft);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">620+</div>
+        <div>
+          <h1>TOEIC 620+ 챌린지 아케이드</h1>
+          <p>Part 5 타임어택 · 어휘 스피드 매칭 · 오답 리벤지</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-sm" id="soundToggleBtn" onclick="toggleSound()">🔊 사운드 ON</button>
+        <label class="btn btn-sm" style="cursor:pointer;">
+          📁 .md 추가 불러오기
+          <input type="file" id="mdFileInput" accept=".md" multiple style="display:none;" />
+        </label>
+        <button class="btn btn-sm btn-danger" id="revengeTopBtn" onclick="startRevengeMode()">🔥 오답 리벤지 (0)</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" id="statsGrid"></section>
+
+    <div id="mainView">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="stages" onclick="switchTab('stages')">🎯 스테이지 (Day 1~14)</button>
+        <button class="tab-btn" data-tab="guide" onclick="switchTab('guide')">📖 파트별 학습서</button>
+        <button class="tab-btn" data-tab="lc" onclick="switchTab('lc')">🎧 LC 듣기 연습</button>
+        <button class="tab-btn" data-tab="vocab" onclick="switchTab('vocab')">📚 누적 단어장</button>
+        <button class="tab-btn" data-tab="mistakes" onclick="switchTab('mistakes')">🔥 오답·약점 분석</button>
+      </div>
+      <div id="tabContent"></div>
+    </div>
+
+    <div id="arenaView" style="display:none;"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="modal-backdrop" id="previewModal" style="display:none;" onclick="if(event.target===this) closeStagePreview()"></div>
+
+  <script src="./data.js"></script>
+  <script src="./guide_and_lc_data.js"></script>
+  <script>
+    // ---------- Persistent State ----------
+    const STORAGE_KEY = 'toeic620_arcade_v1';
+    const ROADMAP_TOPICS = [
+      '명사·대명사 & 수일치', '형용사·부사 & 비교급', '동사 시제·수동태',
+      '준동사 (toV/V-ing/분사)', '전치사 vs 접속사', '관계사 & 명사절',
+      '1주차 총정리 & Part 6', '가산/불가산 & 자/타동사', '가정법·도치 기본',
+      'Part 7 단일 지문', 'Part 7 이중 지문', 'Part 5+6 시간 단축',
+      '약점 보완 & 총복습', '파이널 미니 모의고사'
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        xp: 0,
+        sound: true,
+        streakDays: [],
+        records: {},       // stageId -> { bestScore, bestRank, bestTimeSec, bestAccuracy, attempts }
+        vocabRecords: {},  // stageId -> { bestTimeSec, cleared }
+        wrongPool: {},     // qKey -> { qKey, setId, setTitle, question }
+        starredWords: {},  // word -> true
+        customSets: [],    // manually imported .md sets
+        ttsSpeed: 1.0,
+        ttsAccent: 'en-US',
+        lcBlind: true,
+        srs: {},           // word -> { intervalDays, dueDate, reviews }
+        grammarStats: {}   // category -> { correct, total }
+      };
+    }
+
+    let state = loadState();
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // ---------- Sound (Web Audio API) ----------
+    let audioCtx = null;
+    function playTone(freq, duration, type = 'sine', vol = 0.08) {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.value = vol;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function sfxCorrect(combo) {
+      const base = 520 + Math.min(combo, 8) * 45;
+      playTone(base, 0.11, 'triangle', 0.1);
+      setTimeout(() => playTone(base * 1.25, 0.14, 'triangle', 0.09), 70);
+    }
+
+    function sfxWrong() {
+      playTone(190, 0.22, 'sawtooth', 0.07);
+    }
+
+    function sfxClear() {
+      [523, 659, 784, 1046].forEach((f, i) => {
+        setTimeout(() => playTone(f, 0.18, 'triangle', 0.1), i * 95);
+      });
+    }
+
+    function toggleSound() {
+      state.sound = !state.sound;
+      saveState();
+      renderSoundBtn();
+    }
+
+    function renderSoundBtn() {
+      document.getElementById('soundToggleBtn').textContent = state.sound ? '🔊 사운드 ON' : '🔇 사운드 OFF';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => { el.style.display = 'none'; }, 2400);
+    }
+
+    // ---------- Data & Markdown Import ----------
+    function getAllSets() {
+      const baseSets = (window.TOEIC_QUIZ_DATA && window.TOEIC_QUIZ_DATA.sets) ? window.TOEIC_QUIZ_DATA.sets : [];
+      const map = new Map();
+      for (const s of baseSets) map.set(s.id, s);
+      for (const s of (state.customSets || [])) map.set(s.id, s);
+      return Array.from(map.values()).sort((a, b) => a.id.localeCompare(b.id));
+    }
+
+    function parseStudySheetBrowser(markdown, filename) {
+      const lines = markdown.replace(/\r\n/g, '\n').split('\n');
+      let title = filename.replace(/\.md$/i, '');
+      let topic = '';
+      let goal = '';
+
+      const titleLine = lines.find((l) => /^#\s+/.test(l));
+      if (titleLine) title = titleLine.replace(/^#\s+/, '').trim();
+      const topicLine = lines.find((l) => /^-\s+\*\*오늘의 주제\*\*:/.test(l));
+      if (topicLine) topic = topicLine.replace(/^-\s+\*\*오늘의 주제\*\*:\s*/, '').trim();
+      const goalLine = lines.find((l) => /^-\s+\*\*오늘의 목표\*\*:/.test(l));
+      if (goalLine) goal = goalLine.replace(/^-\s+\*\*오늘의 목표\*\*:\s*/, '').trim();
+      const sec2Line = lines.find((l) => /^##\s+2\.\s+/.test(l));
+      if (!topic && sec2Line) {
+        const m = sec2Line.match(/\(주제:\s*(.+?)\)/);
+        if (m) topic = m[1].trim();
+      }
+      const dayMatch = title.match(/Day\s*(\d+)/i);
+      const dayNum = dayMatch ? Number(dayMatch[1]) : 0;
+      const dateMatch = filename.match(/(\d{4}-\d{2}-\d{2})/) || title.match(/(\d{4}-\d{2}-\d{2})/);
+      const date = dateMatch ? dateMatch[1] : '';
+      const sessionType = /evening/i.test(filename) ? 'evening' : 'morning';
+
+      const vocab = [];
+      let inVocab = false;
+      for (const line of lines) {
+        if (/^##\s+1\./.test(line)) { inVocab = true; continue; }
+        if (/^##\s+2\./.test(line)) { inVocab = false; break; }
+        if (!inVocab) continue;
+        const trimmed = line.trim();
+        if (!trimmed.startsWith('|')) continue;
+        if (/^\|\s*번호\s*\|/.test(trimmed) || /^\|\s*:?-+:?\s*\|/.test(trimmed)) continue;
+        const cells = trimmed.split('|').slice(1, -1).map((c) => c.trim());
+        if (cells.length >= 5 && /^\d+$/.test(cells[0])) {
+          const word = cells[1].replace(/\*\*/g, '').trim();
+          const pos = cells[2].trim();
+          const meaning = cells[3].trim();
+          const extra = cells[4].trim();
+          let collocation = '', example = '';
+          if (extra.includes('/')) {
+            const idx = extra.indexOf('/');
+            collocation = extra.slice(0, idx).replace(/\*/g, '').trim();
+            example = extra.slice(idx + 1).trim();
+          } else {
+            example = extra;
+          }
+          vocab.push({ num: Number(cells[0]), word, pos, meaning, collocation, example });
+        }
+      }
+
+      const questions = [];
+      let inQuestions = false, currentQ = null;
+      for (const line of lines) {
+        if (/^##\s+2\./.test(line)) { inQuestions = true; continue; }
+        if (/^##\s+3\./.test(line)) { if (currentQ) questions.push(currentQ); currentQ = null; inQuestions = false; break; }
+        if (!inQuestions) continue;
+        const trimmed = line.trim();
+        const qStart = trimmed.match(/^\*\*(\d+)\.\*\*\s*(.+)$/);
+        if (qStart) {
+          if (currentQ) questions.push(currentQ);
+          currentQ = { num: Number(qStart[1]), prompt: qStart[2].trim(), options: {}, answer: '', answerText: '', explanation: '' };
+          continue;
+        }
+        const optMatch = trimmed.match(/^\(([A-D])\)\s*(.+)$/);
+        if (optMatch && currentQ) currentQ.options[optMatch[1]] = optMatch[2].trim();
+      }
+
+      let inAnswers = false, activeNum = null;
+      for (const line of lines) {
+        if (/^##\s+3\./.test(line)) { inAnswers = true; continue; }
+        if (!inAnswers) continue;
+        const trimmed = line.trim();
+        const ansMatch = trimmed.match(/^(\d+)\.\s*\*\*정답:\s*\(([A-D])\)\s*(.*?)\*\*\s*$/);
+        if (ansMatch) {
+          activeNum = Number(ansMatch[1]);
+          const q = questions.find((x) => x.num === activeNum);
+          if (q) { q.answer = ansMatch[2]; q.answerText = ansMatch[3].trim(); }
+          continue;
+        }
+        const expMatch = trimmed.match(/^-\s*\*\*해설\*\*:\s*(.+)$/);
+        if (expMatch && activeNum !== null) {
+          const q = questions.find((x) => x.num === activeNum);
+          if (q) q.explanation = expMatch[1].trim();
+        }
+      }
+
+      return { id: filename.replace(/\.md$/i, ''), filename, title, dayNum, date, sessionType, topic: topic || goal, goal, vocab, questions };
+    }
+
+    document.getElementById('mdFileInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      let count = 0;
+      for (const f of files) {
+        const text = await f.text();
+        const parsed = parseStudySheetBrowser(text, f.name);
+        if (parsed.questions.length || parsed.vocab.length) {
+          state.customSets = (state.customSets || []).filter((s) => s.id !== parsed.id);
+          state.customSets.push(parsed);
+          count++;
+        }
+      }
+      saveState();
+      renderAll();
+      showToast(`${count}개 학습지 파일을 불러왔습니다!`);
+      e.target.value = '';
+    });
+
+    // ---------- Helpers ----------
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function formatRich(str) {
+      return escapeHtml(str)
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function markTodayStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (!state.streakDays.includes(today)) {
+        state.streakDays.push(today);
+      }
+    }
+
+    function getRank(accuracy) {
+      if (accuracy >= 95) return 'S';
+      if (accuracy >= 80) return 'A';
+      if (accuracy >= 65) return 'B';
+      return 'C';
+    }
+
+    // ---------- Dashboard Rendering ----------
+    let currentTab = 'stages';
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      renderTabContent();
+    }
+
+    function renderStats() {
+      const sets = getAllSets();
+      const clearedCount = Object.keys(state.records).length;
+      const wrongCount = Object.keys(state.wrongPool).length;
+      const recVals = Object.values(state.records);
+      const avgAcc = recVals.length
+        ? Math.round(recVals.reduce((s, r) => s + r.bestAccuracy, 0) / recVals.length)
+        : 0;
+      const totalVocab = sets.reduce((s, x) => s + x.vocab.length, 0);
+
+      document.getElementById('revengeTopBtn').textContent = `🔥 오답 리벤지 (${wrongCount})`;
+      document.getElementById('statsGrid').innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">누적 XP</div>
+          <div class="stat-value" style="color:var(--gold)">${state.xp.toLocaleString()}</div>
+          <div class="stat-sub">문제를 풀고 XP를 모으세요</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">스테이지 클리어</div>
+          <div class="stat-value">${clearedCount} <span style="font-size:15px;color:var(--muted)">/ ${sets.length}</span></div>
+          <div class="stat-sub">총 ${totalVocab}개 어휘 수록</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">평균 최고 정답률</div>
+          <div class="stat-value" style="color:var(--success)">${avgAcc}%</div>
+          <div class="stat-sub">목표: 80% 이상 (A랭크)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">리벤지 대기 오답</div>
+          <div class="stat-value" style="color:${wrongCount ? '#f87171' : 'var(--accent)'}">${wrongCount}개</div>
+          <div class="stat-sub">${wrongCount ? '다시 맞히면 정복 완료!' : '현재 오답 없음 클린!'}</div>
+        </div>
+      `;
+    }
+
+    function renderTabContent() {
+      const container = document.getElementById('tabContent');
+      const sets = getAllSets();
+
+      if (currentTab === 'stages') {
+        const dayCleared = new Set();
+        const dayAvailable = new Set();
+        for (const s of sets) {
+          if (s.dayNum) dayAvailable.add(s.dayNum);
+          if (state.records[s.id] && s.dayNum) dayCleared.add(s.dayNum);
+        }
+
+        const roadmapHtml = `
+          <div class="roadmap-card">
+            <div class="roadmap-header">
+              <span>📅 2주(Day 1~14) 챌린지 로드맵</span>
+              <span style="color:var(--muted);font-size:12px;">보유 스테이지 ${sets.length}개</span>
+            </div>
+            <div class="roadmap-days">
+              ${ROADMAP_TOPICS.map((t, idx) => {
+                const d = idx + 1;
+                const cls = dayCleared.has(d) ? 'cleared' : (dayAvailable.has(d) ? 'available' : '');
+                const mark = dayCleared.has(d) ? '✅' : (dayAvailable.has(d) ? '🔥' : '🔒');
+                return `<div class="day-pill ${cls}" title="Day ${d}: ${escapeHtml(t)}"><strong>D${d}</strong>${mark}</div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+
+        const cardsHtml = sets.map((s) => {
+          const rec = state.records[s.id];
+          const vRec = state.vocabRecords[s.id];
+          const rankClass = rec ? `rank-${rec.bestRank}` : 'rank-none';
+          const rankLabel = rec ? `${rec.bestRank} 랭크` : '미도전';
+
+          return `
+            <div class="stage-card">
+              <div>
+                <div class="stage-top">
+                  <span class="badge">Day ${s.dayNum || '?'} · ${s.date || '학습지'}</span>
+                  <span class="badge-rank ${rankClass}">${rankLabel}</span>
+                </div>
+                <div class="stage-title">${escapeHtml(s.title)}</div>
+                <div class="stage-meta">${escapeHtml(s.topic || s.goal)}</div>
+                <div style="font-size:11px;color:var(--muted);margin-top:4px;opacity:0.85;">📄 ${escapeHtml(s.filename)}</div>
+              </div>
+              <div class="stage-record">
+                <span>Part 5 최고: <strong>${rec ? `${rec.bestScore}점 (${rec.bestAccuracy}%, ${formatTime(rec.bestTimeSec)})` : '-'}</strong></span>
+                <span>어휘: <strong>${vRec ? `${formatTime(vRec.bestTimeSec)}` : '-'}</strong></span>
+              </div>
+              <div class="stage-actions">
+                <button class="btn btn-accent" onclick="startVocabGame('${s.id}')" ${s.vocab.length ? '' : 'disabled'}>
+                  ⚡ 어휘 매칭 (${s.vocab.length})
+                </button>
+                <button class="btn btn-primary" onclick="startPart5Quiz('${s.id}')" ${s.questions.length ? '' : 'disabled'}>
+                  🎯 Part 5 (${s.questions.length})
+                </button>
+                <button class="btn full" onclick="openStagePreview('${s.id}')">
+                  📄 단어 · 학습지 원문 보기
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = roadmapHtml + `<div class="stage-grid">${cardsHtml}</div>`;
+      } else if (currentTab === 'guide') {
+        renderGuideTab(container);
+      } else if (currentTab === 'lc') {
+        renderLCTab(container);
+      } else if (currentTab === 'vocab') {
+        const allVocab = [];
+        for (const s of sets) {
+          for (const v of s.vocab) {
+            allVocab.push({ ...v, setTitle: `Day ${s.dayNum || '?'} (${s.date})` });
+          }
+        }
+        const dueCount = getDueSRSWords(allVocab).length;
+        container.innerHTML = `
+          <div class="lc-controls" style="justify-content:space-between;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button class="btn btn-primary btn-sm" onclick="startSRSFlashcards()">🧠 오늘의 망각방지 복습 (${dueCount}개)</button>
+              <button class="btn btn-accent btn-sm" onclick="startCollocationQuiz()">🔗 짝 표현 빈칸 퀴즈 (10문항)</button>
+              <button class="btn btn-sm" style="border-color:var(--gold);color:var(--gold);" onclick="startHandsFreePlayer()">🎬 핸즈프리 영상 모드</button>
+            </div>
+            <span style="font-size:12px;color:var(--muted);">복습 주기: 몰라요(당일) → 애매해요(1일) → 알아요(2일) → 완벽해요(3일)</span>
+          </div>
+          <input class="search-bar" id="vocabSearchInput" placeholder="단어, 뜻, 짝 표현 검색... (예: comply, 계약, ★ 즐겨찾기)" oninput="filterVocabList()" />
+          <div class="vocab-list" id="vocabList"></div>
+        `;
+        window._cachedVocab = allVocab;
+        filterVocabList();
+      } else if (currentTab === 'mistakes') {
+        const wrongs = Object.values(state.wrongPool);
+        const weaknessHtml = renderWeaknessReport();
+        if (!wrongs.length) {
+          container.innerHTML = weaknessHtml + `
+            <div class="empty-state">
+              <div style="font-size:36px;margin-bottom:8px;">🏆</div>
+              <h3>틀린 문제가 하나도 없습니다!</h3>
+              <p style="margin-top:6px;">Part 5 타임어택에서 틀린 문제는 자동으로 이곳에 모여 리벤지 모드로 다시 풀 수 있습니다.</p>
+            </div>
+          `;
+          return;
+        }
+        container.innerHTML = weaknessHtml + `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+            <span style="color:var(--muted);font-size:13px;">총 ${wrongs.length}개의 오답이 대기 중입니다. 리벤지 모드에서 맞히면 자동 제거됩니다.</span>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-sm" onclick="copyMistakesMemo()">📋 오답 메모 복사</button>
+              <button class="btn btn-sm btn-danger" onclick="startRevengeMode()">🔥 지금 리벤지 도전</button>
+            </div>
+          </div>
+          <div class="vocab-list">
+            ${wrongs.map((w) => `
+              <div class="vocab-item">
+                <div>
+                  <div style="font-size:11px;color:var(--accent);font-weight:700;">${escapeHtml(w.setTitle)} · #${w.question.num}</div>
+                  <div style="font-size:14px;font-weight:700;margin:4px 0;">${formatRich(w.question.prompt)}</div>
+                  <div style="font-size:12px;color:var(--success);">정답: (${w.question.answer}) ${escapeHtml(w.question.answerText)}</div>
+                  <div style="font-size:12px;color:var(--muted);margin-top:4px;">${formatRich(w.question.explanation)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function filterVocabList() {
+      const q = (document.getElementById('vocabSearchInput')?.value || '').trim().toLowerCase();
+      const listEl = document.getElementById('vocabList');
+      if (!listEl) return;
+      const filtered = (window._cachedVocab || []).filter((v) => {
+        if (q === '★' || q === '별') return !!state.starredWords[v.word];
+        return !q ||
+          v.word.toLowerCase().includes(q) ||
+          v.meaning.toLowerCase().includes(q) ||
+          v.collocation.toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state">검색 결과가 없습니다.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((v) => {
+        const starred = !!state.starredWords[v.word];
+        return `
+          <div class="vocab-item">
+            <div>
+              <div>
+                <span class="vocab-word">${escapeHtml(v.word)}</span>
+                <span class="vocab-pos">${escapeHtml(v.pos)} · ${escapeHtml(v.setTitle)}</span>
+              </div>
+              <div class="vocab-meaning">${escapeHtml(v.meaning)}</div>
+              <div class="vocab-ex"><em>${escapeHtml(v.collocation)}</em> — ${escapeHtml(v.example)}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button class="star-btn" title="발음 듣기" onclick="speakText('${escapeHtml(v.word).replace(/'/g, "\\'")}. ${escapeHtml(v.example).replace(/'/g, "\\'")}')">🔊</button>
+              <button class="star-btn ${starred ? 'starred' : ''}" onclick="toggleStar('${escapeHtml(v.word)}')">${starred ? '★' : '☆'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleStar(word) {
+      if (state.starredWords[word]) delete state.starredWords[word];
+      else state.starredWords[word] = true;
+      saveState();
+      filterVocabList();
+    }
+
+    function copyMistakesMemo() {
+      const wrongs = Object.values(state.wrongPool);
+      const text = wrongs.map((w) => `- [${w.setId} #${w.question.num}] 정답 (${w.question.answer}) ${w.question.answerText}`).join('\n');
+      navigator.clipboard?.writeText(text).then(() => showToast('오답 메모가 클립보드에 복사되었습니다!'));
+    }
+
+    // ---------- Part 5 Time-Attack & Revenge Mode ----------
+    let activeQuiz = null;
+    let quizTimerId = null;
+
+    function stopTimers() {
+      if (quizTimerId) {
+        clearInterval(quizTimerId);
+        quizTimerId = null;
+      }
+    }
+
+    function startPart5Quiz(setId) {
+      const setObj = getAllSets().find((s) => s.id === setId);
+      if (!setObj || !setObj.questions.length) return;
+
+      activeQuiz = {
+        mode: 'stage',
+        setId: setObj.id,
+        title: setObj.title,
+        goalSeconds: 210, // 3:30 target
+        elapsedSec: 0,
+        index: 0,
+        combo: 0,
+        maxCombo: 0,
+        score: 0,
+        correctCount: 0,
+        answered: false,
+        items: setObj.questions.map((q) => ({
+          qKey: `${setObj.id}#${q.num}`,
+          setId: setObj.id,
+          setTitle: setObj.title,
+          question: q
+        })),
+        missedInRun: []
+      };
+      enterArena();
+      startPart5Timer();
+      renderPart5Question();
+    }
+
+    function startRevengeMode() {
+      const wrongs = Object.values(state.wrongPool);
+      if (!wrongs.length) {
+        showToast('현재 오답 리벤지 풀에 문제가 없습니다!');
+        return;
+      }
+      activeQuiz = {
+        mode: 'revenge',
+        setId: 'revenge',
+        title: '🔥 오답 리벤지 보스전',
+        goalSeconds: wrongs.length * 25,
+        elapsedSec: 0,
+        index: 0,
+        combo: 0,
+        maxCombo: 0,
+        score: 0,
+        correctCount: 0,
+        answered: false,
+        items: wrongs,
+        missedInRun: []
+      };
+      enterArena();
+      startPart5Timer();
+      renderPart5Question();
+    }
+
+    function enterArena() {
+      document.getElementById('mainView').style.display = 'none';
+      document.getElementById('arenaView').style.display = 'block';
+    }
+
+    function exitArena() {
+      stopTimers();
+      stopTTS();
+      stopHandsFree();
+      activeQuiz = null;
+      document.getElementById('arenaView').style.display = 'none';
+      document.getElementById('mainView').style.display = 'block';
+      renderAll();
+    }
+
+    function startPart5Timer() {
+      stopTimers();
+      quizTimerId = setInterval(() => {
+        if (!activeQuiz) return;
+        activeQuiz.elapsedSec++;
+        const timerEl = document.getElementById('hudTimer');
+        if (timerEl) {
+          const rem = activeQuiz.goalSeconds - activeQuiz.elapsedSec;
+          timerEl.textContent = rem >= 0 ? `⏱ 목표 ${formatTime(rem)}` : `⏱ 초과 +${formatTime(-rem)}`;
+          timerEl.classList.toggle('timer-warn', rem <= 30);
+        }
+      }, 1000);
+    }
+
+    function renderPart5Question() {
+      const qz = activeQuiz;
+      const item = qz.items[qz.index];
+      const q = item.question;
+      const pct = Math.round((qz.index / qz.items.length) * 100);
+      const rem = qz.goalSeconds - qz.elapsedSec;
+      const formattedPrompt = formatRich(q.prompt).replace(/-------/g, '<span class="blank-chip">?</span>');
+
+      document.getElementById('arenaView').innerHTML = `
+        <div class="arena">
+          <div class="arena-hud">
+            <div class="hud-group">
+              <button class="btn btn-sm" onclick="exitArena()">← 나가기</button>
+              <span style="font-weight:800;font-size:14px;">${escapeHtml(qz.title)}</span>
+            </div>
+            <div class="hud-group">
+              <span class="hud-pill ${qz.combo >= 2 ? 'combo-hot' : ''}">🔥 ${qz.combo} COMBO</span>
+              <span class="hud-pill" id="hudScore">⭐ ${qz.score}점</span>
+              <span class="hud-pill ${rem <= 30 ? 'timer-warn' : ''}" id="hudTimer">
+                ${rem >= 0 ? `⏱ 목표 ${formatTime(rem)}` : `⏱ 초과 +${formatTime(-rem)}`}
+              </span>
+            </div>
+          </div>
+
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+            <div class="q-number" style="margin-bottom:0;">QUESTION ${qz.index + 1} / ${qz.items.length} ${qz.mode === 'revenge' || qz.mode === 'weakness' ? `· ${escapeHtml(item.setTitle)}` : ''}</div>
+            <button class="btn btn-sm" onclick="showPart5Hint()">💡 3초 구조 힌트</button>
+          </div>
+          <div id="hintSlot"></div>
+          <div class="q-prompt">${formattedPrompt}</div>
+
+          <div class="options-list">
+            ${['A', 'B', 'C', 'D'].map((k, idx) => `
+              <button class="opt-btn" id="opt-${k}" onclick="selectOption('${k}')">
+                <span class="opt-key">${k}</span>
+                <span>${escapeHtml(q.options[k] || '')}</span>
+                <span style="margin-left:auto;font-size:11px;color:var(--muted);">[${idx + 1}]</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="feedbackSlot"></div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button class="btn btn-primary" id="nextBtn" style="display:none;" onclick="nextPart5Question()">
+              ${qz.index + 1 < qz.items.length ? '다음 문제 (Enter) →' : '결과 확인하기 (Enter) 🏆'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectOption(chosen) {
+      const qz = activeQuiz;
+      if (!qz || qz.answered) return;
+      qz.answered = true;
+
+      const item = qz.items[qz.index];
+      const q = item.question;
+      const isCorrect = chosen === q.answer;
+      recordGrammarStat(q, item.setTitle, isCorrect);
+
+      ['A', 'B', 'C', 'D'].forEach((k) => {
+        const btn = document.getElementById(`opt-${k}`);
+        btn.disabled = true;
+        if (k === q.answer) btn.classList.add('correct');
+        else if (k === chosen && !isCorrect) btn.classList.add('wrong');
+      });
+
+      if (isCorrect) {
+        qz.combo++;
+        if (qz.combo > qz.maxCombo) qz.maxCombo = qz.combo;
+        qz.correctCount++;
+        const multiplier = qz.combo >= 5 ? 2 : (qz.combo >= 3 ? 1.5 : 1);
+        qz.score += Math.round(100 * multiplier);
+        sfxCorrect(qz.combo);
+
+        if (qz.mode === 'revenge' && state.wrongPool[item.qKey]) {
+          delete state.wrongPool[item.qKey];
+          saveState();
+        }
+      } else {
+        qz.combo = 0;
+        sfxWrong();
+        qz.missedInRun.push(item);
+        state.wrongPool[item.qKey] = item;
+        saveState();
+      }
+
+      document.getElementById('hudScore').textContent = `⭐ ${qz.score}점`;
+      const fb = document.getElementById('feedbackSlot');
+      fb.innerHTML = `
+        <div class="feedback-box ${isCorrect ? 'ok' : 'bad'}">
+          <div class="feedback-title">${isCorrect ? '✅ 정답입니다!' : `❌ 오답! 정답은 (${q.answer}) ${escapeHtml(q.answerText)}`}</div>
+          <div>${formatRich(q.explanation)}</div>
+        </div>
+      `;
+      document.getElementById('nextBtn').style.display = 'inline-flex';
+    }
+
+    function nextPart5Question() {
+      const qz = activeQuiz;
+      if (!qz) return;
+      if (qz.index + 1 < qz.items.length) {
+        qz.index++;
+        qz.answered = false;
+        renderPart5Question();
+      } else {
+        finishPart5Quiz();
+      }
+    }
+
+    function finishPart5Quiz() {
+      stopTimers();
+      const qz = activeQuiz;
+      const accuracy = Math.round((qz.correctCount / qz.items.length) * 100);
+      const speedBonus = qz.elapsedSec <= qz.goalSeconds ? Math.round((qz.goalSeconds - qz.elapsedSec) * 2) : 0;
+      const finalScore = qz.score + speedBonus;
+      const rank = getRank(accuracy);
+
+      let isNewRecord = false;
+      if (qz.mode === 'stage') {
+        const prev = state.records[qz.setId];
+        if (!prev || finalScore > prev.bestScore) {
+          isNewRecord = true;
+          state.records[qz.setId] = {
+            bestScore: finalScore,
+            bestRank: rank,
+            bestTimeSec: qz.elapsedSec,
+            bestAccuracy: accuracy,
+            attempts: (prev?.attempts || 0) + 1
+          };
+        } else {
+          prev.attempts++;
+        }
+      }
+
+      state.xp += finalScore;
+      markTodayStreak();
+      saveState();
+      sfxClear();
+
+      document.getElementById('arenaView').innerHTML = `
+        <div class="arena">
+          <div class="result-hero">
+            ${isNewRecord ? '<div class="new-record">🏆 NEW PERSONAL RECORD!</div><br/>' : ''}
+            <div class="result-rank rank-${rank}">${rank}</div>
+            <h2 style="font-size:22px;font-weight:800;">${escapeHtml(qz.title)} 완료!</h2>
+            <p style="color:var(--muted);font-size:13px;margin-top:4px;">스피드 보너스 +${speedBonus}점 포함 · +${finalScore} XP 획득</p>
+          </div>
+
+          <div class="result-metrics">
+            <div class="metric-box"><div class="v" style="color:var(--gold)">${finalScore}</div><div class="k">총점</div></div>
+            <div class="metric-box"><div class="v" style="color:var(--success)">${accuracy}%</div><div class="k">정답률 (${qz.correctCount}/${qz.items.length})</div></div>
+            <div class="metric-box"><div class="v">${formatTime(qz.elapsedSec)}</div><div class="k">소요 시간</div></div>
+            <div class="metric-box"><div class="v" style="color:var(--accent)">${qz.maxCombo}</div><div class="k">최대 콤보</div></div>
+          </div>
+
+          ${qz.missedInRun.length ? `
+            <div style="margin-bottom:18px;">
+              <h3 style="font-size:14px;margin-bottom:10px;color:#fca5a5;">이번 회차 틀린 문제 (${qz.missedInRun.length}개 → 오답 리벤지 자동 등록됨)</h3>
+              <div class="vocab-list">
+                ${qz.missedInRun.map((m) => `
+                  <div class="vocab-item">
+                    <div>
+                      <div style="font-size:13px;font-weight:700;">#${m.question.num}. ${formatRich(m.question.prompt)}</div>
+                      <div style="font-size:12px;color:var(--success);margin-top:3px;">정답: (${m.question.answer}) ${escapeHtml(m.question.answerText)}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn" onclick="exitArena()">대시보드로</button>
+            ${qz.mode === 'stage' ? `<button class="btn btn-primary" onclick="startPart5Quiz('${qz.setId}')">🔄 다시 도전하기</button>` : ''}
+            ${Object.keys(state.wrongPool).length ? `<button class="btn btn-danger" onclick="startRevengeMode()">🔥 오답 리벤지 (${Object.keys(state.wrongPool).length})</button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // Keyboard shortcuts for Part 5
+    document.addEventListener('keydown', (e) => {
+      if (!activeQuiz || activeQuiz.mode === 'vocab') return;
+      const keyMap = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', 'a': 'A', 'b': 'B', 'c': 'C', 'd': 'D' };
+      const k = keyMap[e.key.toLowerCase()];
+      if (k && !activeQuiz.answered) {
+        selectOption(k);
+      } else if ((e.key === 'Enter' || e.key === ' ') && activeQuiz.answered) {
+        e.preventDefault();
+        nextPart5Question();
+      }
+    });
+
+    // ---------- Vocab Speed Matching Game ----------
+    function startVocabGame(setId) {
+      const setObj = getAllSets().find((s) => s.id === setId);
+      if (!setObj || !setObj.vocab.length) return;
+
+      const shuffled = [...setObj.vocab].sort(() => Math.random() - 0.5);
+      const rounds = [];
+      for (let i = 0; i < shuffled.length; i += 5) {
+        rounds.push(shuffled.slice(i, i + 5));
+      }
+
+      activeQuiz = {
+        mode: 'vocab',
+        setId: setObj.id,
+        title: `⚡ ${setObj.title} 어휘 매칭`,
+        rounds,
+        roundIdx: 0,
+        elapsedSec: 0,
+        timeLimit: 60,
+        combo: 0,
+        score: 0,
+        selectedWord: null,
+        selectedMeaning: null,
+        matchedWords: new Set()
+      };
+
+      enterArena();
+      stopTimers();
+      quizTimerId = setInterval(() => {
+        if (!activeQuiz || activeQuiz.mode !== 'vocab') return;
+        activeQuiz.elapsedSec++;
+        const rem = activeQuiz.timeLimit - activeQuiz.elapsedSec;
+        const el = document.getElementById('hudTimer');
+        if (el) {
+          el.textContent = rem >= 0 ? `⏱ 남은 시간 ${formatTime(rem)}` : `⏱ 시간 초과 +${formatTime(-rem)}`;
+          el.classList.toggle('timer-warn', rem <= 15);
+        }
+      }, 1000);
+
+      renderVocabRound();
+    }
+
+    function renderVocabRound() {
+      const qz = activeQuiz;
+      const roundItems = qz.rounds[qz.roundIdx];
+      if (!qz._leftOrder || qz._lastRound !== qz.roundIdx) {
+        qz._leftOrder = [...roundItems].sort(() => Math.random() - 0.5);
+        qz._rightOrder = [...roundItems].sort(() => Math.random() - 0.5);
+        qz._lastRound = qz.roundIdx;
+      }
+
+      const rem = qz.timeLimit - qz.elapsedSec;
+      const pct = Math.round((qz.roundIdx / qz.rounds.length) * 100);
+
+      document.getElementById('arenaView').innerHTML = `
+        <div class="arena">
+          <div class="arena-hud">
+            <div class="hud-group">
+              <button class="btn btn-sm" onclick="exitArena()">← 나가기</button>
+              <span style="font-weight:800;font-size:14px;">${escapeHtml(qz.title)} (라운드 ${qz.roundIdx + 1}/${qz.rounds.length})</span>
+            </div>
+            <div class="hud-group">
+              <span class="hud-pill ${qz.combo >= 2 ? 'combo-hot' : ''}">🔥 ${qz.combo} COMBO</span>
+              <span class="hud-pill">⭐ ${qz.score}점</span>
+              <span class="hud-pill ${rem <= 15 ? 'timer-warn' : ''}" id="hudTimer">
+                ${rem >= 0 ? `⏱ 남은 시간 ${formatTime(rem)}` : `⏱ 시간 초과 +${formatTime(-rem)}`}
+              </span>
+            </div>
+          </div>
+
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:8px;">왼쪽 영단어와 오른쪽 뜻을 순서대로 클릭해 짝을 맞추세요!</p>
+
+          <div class="match-board">
+            <div class="match-col">
+              ${qz._leftOrder.map((v) => {
+                const isMatched = qz.matchedWords.has(v.word);
+                const isSel = qz.selectedWord === v.word;
+                return `<button class="match-tile ${isMatched ? 'matched' : ''} ${isSel ? 'selected' : ''}" ${isMatched ? 'disabled' : ''} onclick="pickMatchWord('${escapeHtml(v.word)}')">${escapeHtml(v.word)} <span style="font-size:11px;color:var(--muted);">(${escapeHtml(v.pos)})</span></button>`;
+              }).join('')}
+            </div>
+            <div class="match-col">
+              ${qz._rightOrder.map((v) => {
+                const isMatched = qz.matchedWords.has(v.word);
+                const isSel = qz.selectedMeaning === v.word;
+                return `<button class="match-tile ${isMatched ? 'matched' : ''} ${isSel ? 'selected' : ''}" ${isMatched ? 'disabled' : ''} onclick="pickMatchMeaning('${escapeHtml(v.word)}')">${escapeHtml(v.meaning)}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function pickMatchWord(word) {
+      activeQuiz.selectedWord = word;
+      checkMatchPair();
+    }
+
+    function pickMatchMeaning(wordKey) {
+      activeQuiz.selectedMeaning = wordKey;
+      checkMatchPair();
+    }
+
+    function checkMatchPair() {
+      const qz = activeQuiz;
+      if (qz.selectedWord && qz.selectedMeaning) {
+        if (qz.selectedWord === qz.selectedMeaning) {
+          qz.matchedWords.add(qz.selectedWord);
+          qz.combo++;
+          qz.score += 50 + Math.min(qz.combo, 6) * 10;
+          sfxCorrect(qz.combo);
+          qz.selectedWord = null;
+          qz.selectedMeaning = null;
+
+          if (qz.matchedWords.size === qz.rounds[qz.roundIdx].length) {
+            if (qz.roundIdx + 1 < qz.rounds.length) {
+              qz.roundIdx++;
+              qz.matchedWords = new Set();
+            } else {
+              finishVocabGame();
+              return;
+            }
+          }
+        } else {
+          qz.combo = 0;
+          sfxWrong();
+          qz.selectedWord = null;
+          qz.selectedMeaning = null;
+        }
+      }
+      renderVocabRound();
+    }
+
+    function finishVocabGame() {
+      stopTimers();
+      const qz = activeQuiz;
+      const speedBonus = qz.elapsedSec <= qz.timeLimit ? (qz.timeLimit - qz.elapsedSec) * 5 : 0;
+      const total = qz.score + speedBonus;
+
+      const prev = state.vocabRecords[qz.setId];
+      const isNew = !prev || qz.elapsedSec < prev.bestTimeSec;
+      if (isNew) {
+        state.vocabRecords[qz.setId] = { bestTimeSec: qz.elapsedSec, cleared: true };
+      }
+      state.xp += total;
+      markTodayStreak();
+      saveState();
+      sfxClear();
+
+      document.getElementById('arenaView').innerHTML = `
+        <div class="arena">
+          <div class="result-hero">
+            ${isNew ? '<div class="new-record">⚡ FASTEST CLEAR!</div><br/>' : ''}
+            <div class="result-rank rank-S">${qz.elapsedSec <= qz.timeLimit ? 'CLEAR!' : 'DONE'}</div>
+            <h2 style="font-size:22px;font-weight:800;">어휘 20선 매칭 완료!</h2>
+            <p style="color:var(--muted);font-size:13px;margin-top:4px;">총 ${formatTime(qz.elapsedSec)} 소요 · +${total} XP 획득</p>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn" onclick="exitArena()">대시보드로</button>
+            <button class="btn btn-accent" onclick="startVocabGame('${qz.setId}')">🔄 기록 단축 재도전</button>
+            <button class="btn btn-primary" onclick="startPart5Quiz('${qz.setId}')">🎯 바로 Part 5 풀기</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- Web Speech API TTS Engine (Safety-guarded) ----------
+    let cachedVoices = [];
+    let ttsToken = 0;
+
+    function loadVoicesList() {
+      if (!('speechSynthesis' in window)) return [];
+      const all = window.speechSynthesis.getVoices() || [];
+      cachedVoices = all.filter((v) => (v.lang || '').toLowerCase().startsWith('en'));
+      return cachedVoices;
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoicesList();
+      window.speechSynthesis.onvoiceschanged = loadVoicesList;
+    }
+
+    function stopTTS() {
+      ttsToken++;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      const statusEl = document.getElementById('ttsStatusText');
+      if (statusEl) statusEl.textContent = '재생 대기 중';
+    }
+
+    function pickVoiceForSpeaker(speakerTag) {
+      const voices = cachedVoices.length ? cachedVoices : loadVoicesList();
+      if (!voices.length) return { voice: null, pitch: speakerTag === 'W' ? 1.12 : 0.92 };
+
+      const accentPref = state.ttsAccent || 'en-US';
+      let pool = voices;
+      if (accentPref !== 'mixed') {
+        const matched = voices.filter((v) => v.lang.toLowerCase().startsWith(accentPref.toLowerCase()));
+        if (matched.length) pool = matched;
+      }
+
+      if (speakerTag === 'W') {
+        const female = pool.find((v) => /zira|jenny|aria|hazel|susan|samantha|female|woman/i.test(v.name));
+        return { voice: female || pool[0], pitch: female ? 1.05 : 1.15 };
+      }
+      if (speakerTag === 'M') {
+        const male = pool.find((v) => /david|mark|guy|george|daniel|ryan|male|man/i.test(v.name));
+        return { voice: male || pool[pool.length > 1 ? 1 : 0], pitch: male ? 0.96 : 0.85 };
+      }
+      return { voice: pool[0], pitch: 1.0 };
+    }
+
+    function speakText(text, speakerTag = 'N') {
+      if (!('speechSynthesis' in window)) {
+        showToast('현재 브라우저는 음성 합성을 지원하지 않습니다.');
+        return;
+      }
+      speakQueue([{ text, speaker: speakerTag }]);
+    }
+
+    function speakQueue(items, onDone) {
+      if (!('speechSynthesis' in window)) {
+        showToast('현재 브라우저는 음성 합성을 지원하지 않습니다.');
+        return;
+      }
+      stopTTS();
+      const myToken = ttsToken;
+      if (!cachedVoices.length) loadVoicesList();
+
+      let idx = 0;
+      const statusEl = document.getElementById('ttsStatusText');
+
+      function nextUtterance() {
+        if (myToken !== ttsToken) return;
+        if (idx >= items.length) {
+          if (statusEl) statusEl.textContent = '재생 완료';
+          if (onDone) onDone();
+          return;
+        }
+        const current = items[idx++];
+        const utt = new SpeechSynthesisUtterance(current.text);
+        const { voice, pitch } = pickVoiceForSpeaker(current.speaker);
+        if (voice) {
+          utt.voice = voice;
+          utt.lang = voice.lang;
+        } else {
+          utt.lang = (state.ttsAccent && state.ttsAccent !== 'mixed') ? state.ttsAccent : 'en-US';
+        }
+        utt.rate = Number(state.ttsSpeed || 1.0);
+        utt.pitch = pitch;
+
+        if (statusEl) {
+          statusEl.textContent = current.label || `🔊 재생 중... (${idx}/${items.length})`;
+        }
+
+        utt.onend = () => {
+          if (myToken !== ttsToken) return;
+          setTimeout(nextUtterance, current.pauseMs || 320);
+        };
+        utt.onerror = () => {
+          if (myToken !== ttsToken) return;
+          if (statusEl) statusEl.textContent = '음성 재생 오류';
+        };
+        window.speechSynthesis.speak(utt);
+      }
+
+      nextUtterance();
+    }
+
+    // ---------- Study Guide Tab (Part 1 ~ 7) ----------
+    let openGuideIds = new Set(['part1', 'part2']);
+
+    function toggleGuideCard(id) {
+      if (openGuideIds.has(id)) openGuideIds.delete(id);
+      else openGuideIds.add(id);
+      renderTabContent();
+    }
+
+    function checkGuideMini(partId, chosenIdx) {
+      const part = (window.TOEIC_GUIDE_DATA?.parts || []).find((p) => p.id === partId);
+      if (!part) return;
+      const mc = part.miniCheck;
+      const fb = document.getElementById(`guide-fb-${partId}`);
+      if (!fb) return;
+      const ok = chosenIdx === mc.answerIdx;
+      if (ok) sfxCorrect(2);
+      else sfxWrong();
+
+      fb.innerHTML = `
+        <div class="feedback-box ${ok ? 'ok' : 'bad'}" style="margin-top:10px;margin-bottom:0;">
+          <div class="feedback-title">${ok ? '✅ 정확합니다!' : '❌ 아쉽습니다!'}</div>
+          <div>${formatRich(mc.explanation)}</div>
+        </div>
+      `;
+    }
+
+    function renderGuideTab(container) {
+      const data = window.TOEIC_GUIDE_DATA;
+      if (!data) {
+        container.innerHTML = `<div class="empty-state">학습서 데이터를 불러오지 못했습니다.</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="strategy-banner">
+          <div style="font-size:16px;font-weight:800;margin-bottom:6px;">🎯 ${escapeHtml(data.strategy.targetScore)} 실전 전략</div>
+          <div style="font-size:13px;color:var(--text);margin-bottom:4px;">• <strong>LC 전략</strong>: ${escapeHtml(data.strategy.lcTip)}</div>
+          <div style="font-size:13px;color:var(--text);">• <strong>RC 전략</strong>: ${escapeHtml(data.strategy.rcTip)}</div>
+        </div>
+        <div class="guide-list">
+          ${data.parts.map((p) => {
+            const isOpen = openGuideIds.has(p.id);
+            return `
+              <div class="guide-card ${isOpen ? 'open' : ''}">
+                <div class="guide-header" onclick="toggleGuideCard('${p.id}')">
+                  <div>
+                    <span class="badge">${escapeHtml(p.badge)}</span>
+                    <span style="font-size:16px;font-weight:800;margin-left:8px;">${escapeHtml(p.title)}</span>
+                    <div style="font-size:12px;color:var(--muted);margin-top:4px;">${escapeHtml(p.goal)} · ${escapeHtml(p.timeTip)}</div>
+                  </div>
+                  <span style="font-size:16px;color:var(--muted);">${isOpen ? '▲' : '▼'}</span>
+                </div>
+                <div class="guide-body">
+                  <div class="guide-section-title">핵심 공략 포인트</div>
+                  <ul class="rule-ul">
+                    ${p.rules.map((r) => `<li>${formatRich(r)}</li>`).join('')}
+                  </ul>
+
+                  <div class="guide-section-title">빈출 핵심 표현 (🔊 클릭해서 듣기)</div>
+                  ${p.phrases.map((ph) => `
+                    <div class="phrase-row">
+                      <div>
+                        <div style="font-weight:700;color:var(--accent);">${escapeHtml(ph.en)}</div>
+                        <div style="font-size:12px;color:var(--muted);">${escapeHtml(ph.ko)}</div>
+                      </div>
+                      <button class="btn btn-sm" onclick="speakText('${escapeHtml(ph.en).replace(/'/g, "\\'")}')">🔊 듣기</button>
+                    </div>
+                  `).join('')}
+
+                  <div class="guide-section-title">⚡ 1분 핵심 체크</div>
+                  <div class="mini-check-box">
+                    <div style="font-weight:700;font-size:13.5px;margin-bottom:10px;">${formatRich(p.miniCheck.prompt)}</div>
+                    <div style="display:grid;gap:6px;">
+                      ${p.miniCheck.options.map((opt, idx) => `
+                        <button class="btn btn-sm" style="justify-content:flex-start;text-align:left;" onclick="checkGuideMini('${p.id}', ${idx})">${escapeHtml(opt)}</button>
+                      `).join('')}
+                    </div>
+                    <div id="guide-fb-${p.id}"></div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // ---------- LC Listening Tab & Arena (Part 2, 3, 4) ----------
+    function updateLCSetting(key, val) {
+      state[key] = val;
+      saveState();
+    }
+
+    function renderLCTab(container) {
+      const lc = window.TOEIC_LC_DATA;
+      if (!lc) {
+        container.innerHTML = `<div class="empty-state">LC 데이터를 불러오지 못했습니다.</div>`;
+        return;
+      }
+
+      const p2Rec = state.records['lc_part2'];
+      const p3Cards = lc.part3.map((s) => {
+        const rec = state.records[s.id];
+        return `
+          <div class="stage-card">
+            <div>
+              <div class="stage-top">
+                <span class="badge">Part 3 · 대화 (${s.questions.length}문항)</span>
+                <span class="badge-rank ${rec ? `rank-${rec.bestRank}` : 'rank-none'}">${rec ? `${rec.bestRank} 랭크` : '미도전'}</span>
+              </div>
+              <div class="stage-title">${escapeHtml(s.title)}</div>
+              <div class="stage-meta">주제: ${escapeHtml(s.topic)}</div>
+            </div>
+            <div class="stage-record">
+              <span>최고 기록: <strong>${rec ? `${rec.bestScore}점 (${rec.bestAccuracy}%)` : '-'}</strong></span>
+            </div>
+            <button class="btn btn-primary" onclick="startPart34LC('part3', '${s.id}')">🎧 대화 듣고 풀기</button>
+          </div>
+        `;
+      }).join('');
+
+      const p4Cards = lc.part4.map((s) => {
+        const rec = state.records[s.id];
+        return `
+          <div class="stage-card">
+            <div>
+              <div class="stage-top">
+                <span class="badge">Part 4 · 담화 (${s.questions.length}문항)</span>
+                <span class="badge-rank ${rec ? `rank-${rec.bestRank}` : 'rank-none'}">${rec ? `${rec.bestRank} 랭크` : '미도전'}</span>
+              </div>
+              <div class="stage-title">${escapeHtml(s.title)}</div>
+              <div class="stage-meta">주제: ${escapeHtml(s.topic)}</div>
+            </div>
+            <div class="stage-record">
+              <span>최고 기록: <strong>${rec ? `${rec.bestScore}점 (${rec.bestAccuracy}%)` : '-'}</strong></span>
+            </div>
+            <button class="btn btn-primary" onclick="startPart34LC('part4', '${s.id}')">🎧 담화 듣고 풀기</button>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="lc-controls">
+          <span style="font-size:13px;font-weight:800;">🎛️ 음성 설정:</span>
+          <label style="font-size:12px;color:var(--muted);">속도
+            <select class="lc-select" onchange="updateLCSetting('ttsSpeed', Number(this.value))">
+              <option value="0.85" ${state.ttsSpeed == 0.85 ? 'selected' : ''}>0.85x (느리게)</option>
+              <option value="1" ${(!state.ttsSpeed || state.ttsSpeed == 1) ? 'selected' : ''}>1.0x (보통)</option>
+              <option value="1.15" ${state.ttsSpeed == 1.15 ? 'selected' : ''}>1.15x (빠르게)</option>
+            </select>
+          </label>
+          <label style="font-size:12px;color:var(--muted);">억양
+            <select class="lc-select" onchange="updateLCSetting('ttsAccent', this.value)">
+              <option value="en-US" ${(!state.ttsAccent || state.ttsAccent === 'en-US') ? 'selected' : ''}>미국식 (US)</option>
+              <option value="en-GB" ${state.ttsAccent === 'en-GB' ? 'selected' : ''}>영국식 (UK)</option>
+              <option value="mixed" ${state.ttsAccent === 'mixed' ? 'selected' : ''}>혼합</option>
+            </select>
+          </label>
+          <label style="font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="checkbox" ${state.lcBlind !== false ? 'checked' : ''} onchange="updateLCSetting('lcBlind', this.checked)" />
+            실전 블라인드 모드 (보기 숨기고 듣기)
+          </label>
+          <button class="btn btn-sm" style="margin-left:auto;" onclick="speakText('Welcome to the TOEIC listening practice. Let us begin.')">🔊 음성 테스트</button>
+        </div>
+
+        <div class="stage-grid">
+          <div class="stage-card" style="border-color:var(--accent);">
+            <div>
+              <div class="stage-top">
+                <span class="badge">Part 2 · 질의응답 (${lc.part2.length}문항)</span>
+                <span class="badge-rank ${p2Rec ? `rank-${p2Rec.bestRank}` : 'rank-none'}">${p2Rec ? `${p2Rec.bestRank} 랭크` : '미도전'}</span>
+              </div>
+              <div class="stage-title">Part 2 실전 질의응답 10선</div>
+              <div class="stage-meta">의문사 · 우회 답변 · 선택/평서/간접 의문문</div>
+            </div>
+            <div class="stage-record">
+              <span>최고 기록: <strong>${p2Rec ? `${p2Rec.bestScore}점 (${p2Rec.bestAccuracy}%)` : '-'}</strong></span>
+            </div>
+            <button class="btn btn-accent" onclick="startPart2LC()">🎧 Part 2 시작하기</button>
+          </div>
+          ${p3Cards}
+          ${p4Cards}
+        </div>
+      `;
+    }
+
+    function startPart2LC() {
+      const items = window.TOEIC_LC_DATA?.part2 || [];
+      if (!items.length) return;
+      activeQuiz = {
+        mode: 'lc_part2',
+        setId: 'lc_part2',
+        title: '🎧 Part 2 질의응답 10선',
+        goalSeconds: 240,
+        elapsedSec: 0,
+        index: 0,
+        combo: 0,
+        maxCombo: 0,
+        score: 0,
+        correctCount: 0,
+        answered: false,
+        showScript: state.lcBlind === false,
+        items
+      };
+      enterArena();
+      startPart5Timer();
+      renderPart2Question();
+    }
+
+    function playPart2Audio() {
+      const qz = activeQuiz;
+      if (!qz || qz.mode !== 'lc_part2') return;
+      const item = qz.items[qz.index];
+      speakQueue([
+        { text: item.question, speaker: 'W', label: '🔊 질문 재생 중...', pauseMs: 700 },
+        { text: `A. ${item.options.A}`, speaker: 'M', label: '🔊 보기 (A) 재생 중...', pauseMs: 450 },
+        { text: `B. ${item.options.B}`, speaker: 'M', label: '🔊 보기 (B) 재생 중...', pauseMs: 450 },
+        { text: `C. ${item.options.C}`, speaker: 'M', label: '🔊 보기 (C) 재생 중...', pauseMs: 200 }
+      ]);
+    }
+
+    function togglePart2Script() {
+      if (!activeQuiz) return;
+      activeQuiz.showScript = !activeQuiz.showScript;
+      renderPart2Question();
+    }
+
+    function renderPart2Question() {
+      const qz = activeQuiz;
+      const item = qz.items[qz.index];
+      const pct = Math.round((qz.index / qz.items.length) * 100);
+      const reveal = qz.answered || qz.showScript;
+
+      document.getElementById('arenaView').innerHTML = `
+        <div class="arena">
+          <div class="arena-hud">
+            <div class="hud-group">
+              <button class="btn btn-sm" onclick="exitArena()">← 나가기</button>
+              <span style="font-weight:800;font-size:14px;">${escapeHtml(qz.title)}</span>
+            </div>
+            <div class="hud-group">
+              <span class="hud-pill ${qz.combo >= 2 ? 'combo-hot' : ''}">🔥 ${qz.combo} COMBO</span>
+              <span class="hud-pill" id="hudScore">⭐ ${qz.score}점</span>
+              <span class="hud-pill" id="hudTimer">⏱ ${formatTime(qz.elapsedSec)}</span>
+            </div>
+          </div>
+
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="q-number">QUESTION ${qz.index + 1} / ${qz.items.length} · ${escapeHtml(item.trapType)}</div>
+
+          <div class="audio-bar">
+            <div>
+              <div style="font-weight:800;font-size:15px;">🎧 음원을 듣고 가장 적절한 응답을 고르세요</div>
+              <div id="ttsStatusText" style="font-size:12px;color:var(--accent);margin-top:2px;">▶ 재생 버튼을 눌러 질문을 들으세요</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="playPart2Audio()">▶ 음원 재생</button>
+              <button class="btn btn-sm" onclick="stopTTS()">⏹ 정지</button>
+              <button class="btn btn-sm" onclick="togglePart2Script()">${reveal ? '🙈 스크립트 숨기기' : '👁 스크립트 보기'}</button>
+            </div>
+          </div>
+
+          ${reveal ? `<div class="q-prompt" style="font-size:17px;">Q. ${escapeHtml(item.question)}</div>` : ''}
+
+          <div class="options-list">
+            ${['A', 'B', 'C'].map((k) => `
+              <button class="opt-btn" id="opt-${k}" onclick="selectPart2Option('${k}')">
+                <span class="opt-key">${k}</span>
+                <span>${reveal ? escapeHtml(item.options[k]) : `( ${k} ) — 음원을 듣고 선택하세요`}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="feedbackSlot"></div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button class="btn btn-primary" id="nextBtn" style="display:none;" onclick="nextPart2Question()">
+              ${qz.index + 1 < qz.items.length ? '다음 문제 →' : '결과 확인하기 🏆'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectPart2Option(chosen) {
+      const qz = activeQuiz;
+      if (!qz || qz.answered) return;
+      stopTTS();
+      qz.answered = true;
+      const item = qz.items[qz.index];
+      const ok = chosen === item.answer;
+
+      // Reveal text on all options after answering
+      ['A', 'B', 'C'].forEach((k) => {
+        const btn = document.getElementById(`opt-${k}`);
+        btn.disabled = true;
+        btn.querySelector('span:nth-child(2)').textContent = `${item.options[k]} (${item.koreanOpts[k]})`;
+        if (k === item.answer) btn.classList.add('correct');
+        else if (k === chosen && !ok) btn.classList.add('wrong');
+      });
+
+      if (ok) {
+        qz.combo++;
+        if (qz.combo > qz.maxCombo) qz.maxCombo = qz.combo;
+        qz.correctCount++;
+        const mult = qz.combo >= 3 ? 1.5 : 1;
+        qz.score += Math.round(100 * mult);
+        sfxCorrect(qz.combo);
+      } else {
+        qz.combo = 0;
+        sfxWrong();
+      }
+
+      document.getElementById('hudScore').textContent = `⭐ ${qz.score}점`;
+      document.getElementById('feedbackSlot').innerHTML = `
+        <div class="feedback-box ${ok ? 'ok' : 'bad'}">
+          <div class="feedback-title">${ok ? '✅ 정답입니다!' : `❌ 오답! 정답은 (${item.answer})`}</div>
+          <div style="margin-bottom:6px;"><strong>Q:</strong> ${escapeHtml(item.question)}<br/><span style="color:var(--muted);">(${escapeHtml(item.koreanQ)})</span></div>
+          <div>${formatRich(item.explanation)}</div>
+        </div>
+      `;
+      document.getElementById('nextBtn').style.display = 'inline-flex';
+    }
+
+    function nextPart2Question() {
+      stopTTS();
+      const qz = activeQuiz;
+      if (qz.index + 1 < qz.items.length) {
+        qz.index++;
+        qz.answered = false;
+        qz.showScript = state.lcBlind === false;
+        renderPart2Question();
+      } else {
+        finishLCQuiz();
+      }
+    }
+
+    function startPart34LC(partKey, setId) {
+      const setObj = (window.TOEIC_LC_DATA?.[partKey] || []).find((s) => s.id === setId);
+      if (!setObj) return;
+      activeQuiz = {
+        mode: partKey,
+        setId: setObj.id,
+        title: setObj.title,
+        setObj,
+        goalSeconds: 180,
+        elapsedSec: 0,
+        selectedAnswers: {},
+        submitted: false,
+        combo: 0,
+        maxCombo: 0,
+        score: 0,
+        correctCount: 0,
+        items: setObj.questions
+      };
+      enterArena();
+      startPart5Timer();
+      renderPart34Screen();
+    }
+
+    function playPart34Audio() {
+      const qz = activeQuiz;
+      if (!qz) return;
+      const s = qz.setObj;
+      const queue = qz.mode === 'part3'
+        ? s.dialogue.map((d, i) => ({
+            text: d.text,
+            speaker: d.speaker,
+            label: `🔊 ${d.speaker === 'W' ? '여성' : '남성'} 화자 대사 (${i + 1}/${s.dialogue.length})`,
+            pauseMs: 380
+          }))
+        : s.script.map((line, i) => ({
+            text: line.text,
+            speaker: s.speaker || 'W',
+            label: `🔊 담화 재생 중 (${i + 1}/${s.script.length})`,
+            pauseMs: 350
+          }));
+      speakQueue(queue);
+    }
+
+    function pickPart34Answer(qNum, optKey) {
+      if (!activeQuiz || activeQuiz.submitted) return;
+      activeQuiz.selectedAnswers[qNum] = optKey;
+      renderPart34Screen();
+    }
+
+    function submitPart34() {
+      const qz = activeQuiz;
+      if (!qz || qz.submitted) return;
+      stopTTS();
+      qz.submitted = true;
+      let correct = 0;
+      qz.setObj.questions.forEach((q) => {
+        if (qz.selectedAnswers[q.num] === q.answer) {
+          correct++;
+          qz.combo++;
+          if (qz.combo > qz.maxCombo) qz.maxCombo = qz.combo;
+        } else {
+          qz.combo = 0;
+        }
+      });
+      qz.correctCount = correct;
+      qz.score = correct * 150;
+      if (correct === qz.setObj.questions.length) sfxClear();
+      else if (correct > 0) sfxCorrect(2);
+      else sfxWrong();
+
+      const accuracy = Math.round((correct / qz.setObj.questions.length) * 100);
+      const rank = getRank(accuracy);
+      const prev = state.records[qz.setId];
+      if (!prev || qz.score > prev.bestScore) {
+        state.records[qz.setId] = {
+          bestScore: qz.score,
+          bestRank: rank,
+          bestTimeSec: qz.elapsedSec,
+          bestAccuracy: accuracy,
+          attempts: (prev?.attempts || 0) + 1
+        };
+      } else {
+        prev.attempts++;
+      }
+      state.xp += qz.score;
+      markTodayStreak();
+      saveState();
+      renderPart34Screen();
+    }
+
+    function renderPart34Screen() {
+      const qz = activeQuiz;
+      const s = qz.setObj;
+      const allAnswered = s.questions.every((q) => !!qz.selectedAnswers[q.num]);
+
+      const scriptLines = qz.mode === 'part3'
+        ? s.dialogue.map((d) => `<div><span class="speaker-tag">${d.speaker === 'W' ? 'Woman' : 'Man'}</span>${escapeHtml(d.text)}<div style="font-size:12px;color:var(--muted);margin-left:52px;">${escapeHtml(d.ko)}</div></div>`).join('')
+        : s.script.map((line) => `<div>${escapeHtml(line.text)}<div style="font-size:12px;color:var(--muted);">${escapeHtml(line.ko)}</div></div>`).join('');
+
+      document.getElementById('arenaView').innerHTML = `
+        <div class="arena">
+          <div class="arena-hud">
+            <div class="hud-group">
+              <button class="btn btn-sm" onclick="exitArena()">← 나가기</button>
+              <span style="font-weight:800;font-size:14px;">${escapeHtml(qz.title)}</span>
+            </div>
+            <div class="hud-group">
+              <span class="hud-pill" id="hudTimer">⏱ ${formatTime(qz.elapsedSec)}</span>
+            </div>
+          </div>
+
+          <div class="audio-bar">
+            <div>
+              <div style="font-weight:800;font-size:15px;">🎧 지문을 듣고 아래 ${s.questions.length}문항에 답하세요</div>
+              <div id="ttsStatusText" style="font-size:12px;color:var(--accent);margin-top:2px;">질문을 먼저 훑어본 뒤 재생 버튼을 누르세요</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-primary btn-sm" onclick="playPart34Audio()">▶ 음원 재생</button>
+              <button class="btn btn-sm" onclick="stopTTS()">⏹ 정지</button>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:18px;">
+            ${s.questions.map((q) => {
+              const chosen = qz.selectedAnswers[q.num];
+              return `
+                <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:16px;">
+                  <div style="font-weight:800;font-size:15px;margin-bottom:10px;">${q.num}. ${escapeHtml(q.prompt)}</div>
+                  <div class="options-list" style="margin-bottom:0;">
+                    ${['A', 'B', 'C', 'D'].map((k) => {
+                      let cls = '';
+                      if (qz.submitted) {
+                        if (k === q.answer) cls = 'correct';
+                        else if (k === chosen && chosen !== q.answer) cls = 'wrong';
+                      } else if (chosen === k) {
+                        cls = 'selected';
+                      }
+                      return `
+                        <button class="opt-btn ${cls}" style="${!qz.submitted && chosen === k ? 'border-color:var(--gold);background:rgba(251,191,36,0.12);' : ''}" ${qz.submitted ? 'disabled' : ''} onclick="pickPart34Answer(${q.num}, '${k}')">
+                          <span class="opt-key">${k}</span>
+                          <span>${escapeHtml(q.options[k])}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${qz.submitted ? `
+                    <div class="feedback-box ${chosen === q.answer ? 'ok' : 'bad'}" style="margin-top:10px;margin-bottom:0;">
+                      <div class="feedback-title">${chosen === q.answer ? '✅ 정답' : `❌ 정답: (${q.answer})`}</div>
+                      <div>${formatRich(q.explanation)}</div>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${qz.submitted ? `
+            <div class="script-box">
+              <div style="font-weight:800;color:var(--accent);">📜 전체 스크립트 및 해석</div>
+              ${scriptLines}
+            </div>
+            <div style="display:flex;justify-content:center;gap:10px;margin-top:18px;">
+              <button class="btn" onclick="exitArena()">목록으로</button>
+              <button class="btn btn-primary" onclick="startPart34LC('${qz.mode}', '${qz.setId}')">🔄 다시 풀기</button>
+            </div>
+          ` : `
+            <div style="display:flex;justify-content:flex-end;margin-top:18px;">
+              <button class="btn btn-primary" ${allAnswered ? '' : 'disabled'} onclick="submitPart34()">채점하고 스크립트 확인하기 🏆</button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function finishLCQuiz() {
+      stopTimers();
+      stopTTS();
+      const qz = activeQuiz;
+      const accuracy = Math.round((qz.correctCount / qz.items.length) * 100);
+      const rank = getRank(accuracy);
+      const prev = state.records[qz.setId];
+      const isNew = !prev || qz.score > prev.bestScore;
+      if (isNew) {
+        state.records[qz.setId] = {
+          bestScore: qz.score,
+          bestRank: rank,
+          bestTimeSec: qz.elapsedSec,
+          bestAccuracy: accuracy,
+          attempts: (prev?.attempts || 0) + 1
+        };
+      } else {
+        prev.attempts++;
+      }
+      state.xp += qz.score;
+      markTodayStreak();
+      saveState();
+      sfxClear();
+
+      document.getElementById('arenaView').innerHTML = `
+        <div class="arena">
+          <div class="result-hero">
+            ${isNew ? '<div class="new-record">🏆 NEW PERSONAL RECORD!</div><br/>' : ''}
+            <div class="result-rank rank-${rank}">${rank}</div>
+            <h2 style="font-size:22px;font-weight:800;">${escapeHtml(qz.title)} 완료!</h2>
+            <p style="color:var(--muted);font-size:13px;margin-top:4px;">+${qz.score} XP 획득</p>
+          </div>
+          <div class="result-metrics">
+            <div class="metric-box"><div class="v" style="color:var(--gold)">${qz.score}</div><div class="k">총점</div></div>
+            <div class="metric-box"><div class="v" style="color:var(--success)">${accuracy}%</div><div class="k">정답률 (${qz.correctCount}/${qz.items.length})</div></div>
+            <div class="metric-box"><div class="v">${formatTime(qz.elapsedSec)}</div><div class="k">소요 시간</div></div>
+            <div class="metric-box"><div class="v" style="color:var(--accent)">${qz.maxCombo}</div><div class="k">최대 콤보</div></div>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn" onclick="exitArena()">목록으로</button>
+            <button class="btn btn-accent" onclick="startPart2LC()">🔄 다시 도전하기</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- Stage Preview Modal ----------
+    let previewState = { setId: null, subTab: 'vocab', showAnswers: false };
+
+    function openStagePreview(setId) {
+      previewState = { setId, subTab: 'vocab', showAnswers: false };
+      renderStagePreview();
+      document.getElementById('previewModal').style.display = 'flex';
+    }
+
+    function closeStagePreview() {
+      stopTTS();
+      document.getElementById('previewModal').style.display = 'none';
+    }
+
+    function setPreviewSubTab(tab) {
+      previewState.subTab = tab;
+      renderStagePreview();
+    }
+
+    function togglePreviewAnswers() {
+      previewState.showAnswers = !previewState.showAnswers;
+      renderStagePreview();
+    }
+
+    function renderStagePreview() {
+      const s = getAllSets().find((x) => x.id === previewState.setId);
+      if (!s) return;
+      const modal = document.getElementById('previewModal');
+
+      const vocabHtml = s.vocab.length
+        ? s.vocab.map((v) => `
+            <div class="vocab-item">
+              <div>
+                <div>
+                  <span style="font-size:12px;color:var(--muted);margin-right:6px;">#${v.num}</span>
+                  <span class="vocab-word">${escapeHtml(v.word)}</span>
+                  <span class="vocab-pos">${escapeHtml(v.pos)}</span>
+                </div>
+                <div class="vocab-meaning">${escapeHtml(v.meaning)}</div>
+                <div class="vocab-ex"><em>${escapeHtml(v.collocation)}</em> — ${escapeHtml(v.example)}</div>
+              </div>
+              <button class="star-btn" title="발음 듣기" onclick="speakText('${escapeHtml(v.word).replace(/'/g, "\\'")}. ${escapeHtml(v.example).replace(/'/g, "\\'")}')">🔊</button>
+            </div>
+          `).join('')
+        : `<div class="empty-state">수록된 어휘가 없습니다.</div>`;
+
+      const questionsHtml = s.questions.length
+        ? `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="font-size:12px;color:var(--muted);">총 ${s.questions.length}문항 (문제와 정답/해설을 함께 확인할 수 있습니다)</span>
+            <button class="btn btn-sm" onclick="togglePreviewAnswers()">${previewState.showAnswers ? '🙈 정답·해설 가리기' : '👁 정답·해설 모두 보기'}</button>
+          </div>
+          ${s.questions.map((q) => `
+            <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:14px;">
+              <div style="font-weight:700;font-size:14px;margin-bottom:8px;">${q.num}. ${formatRich(q.prompt)}</div>
+              <div style="display:grid;gap:4px;font-size:13px;color:var(--muted);">
+                ${['A', 'B', 'C', 'D'].map((k) => `<div>(${k}) ${escapeHtml(q.options[k] || '')}</div>`).join('')}
+              </div>
+              ${previewState.showAnswers ? `
+                <div class="feedback-box ok" style="margin-top:10px;margin-bottom:0;padding:10px 12px;font-size:13px;">
+                  <div style="font-weight:800;">정답: (${q.answer}) ${escapeHtml(q.answerText || q.options[q.answer] || '')}</div>
+                  <div style="margin-top:4px;">${formatRich(q.explanation)}</div>
+                </div>
+              ` : ''}
+            </div>
+          `).join('')}
+        `
+        : `<div class="empty-state">수록된 문법 문제가 없습니다.</div>`;
+
+      modal.innerHTML = `
+        <div class="modal-box">
+          <div class="modal-header">
+            <div>
+              <div style="font-size:16px;font-weight:800;">${escapeHtml(s.title)}</div>
+              <div style="font-size:12px;color:var(--muted);">📄 daily/${escapeHtml(s.filename)} · ${escapeHtml(s.topic || s.goal)}</div>
+            </div>
+            <button class="btn btn-sm" onclick="closeStagePreview()">✕ 닫기</button>
+          </div>
+          <div style="padding:10px 20px 0;display:flex;gap:8px;border-bottom:1px solid var(--border);background:var(--bg-soft);">
+            <button class="tab-btn ${previewState.subTab === 'vocab' ? 'active' : ''}" onclick="setPreviewSubTab('vocab')">📚 필수 어휘 (${s.vocab.length})</button>
+            <button class="tab-btn ${previewState.subTab === 'questions' ? 'active' : ''}" onclick="setPreviewSubTab('questions')">📝 Part 5 원문 (${s.questions.length})</button>
+          </div>
+          <div class="modal-body">
+            ${previewState.subTab === 'vocab' ? vocabHtml : questionsHtml}
+          </div>
+          <div class="modal-footer">
+            <button class="btn" onclick="closeStagePreview()">닫기</button>
+            <button class="btn btn-sm" style="border-color:var(--gold);color:var(--gold);" onclick="closeStagePreview(); startHandsFreePlayer('${s.id}')" ${s.vocab.length ? '' : 'disabled'}>🎬 핸즈프리 재생</button>
+            <button class="btn btn-sm" onclick="closeStagePreview(); startCollocationQuiz('${s.id}')" ${s.vocab.length >= 4 ? '' : 'disabled'}>🔗 짝 표현 퀴즈</button>
+            <button class="btn btn-accent" onclick="closeStagePreview(); startVocabGame('${s.id}')" ${s.vocab.length ? '' : 'disabled'}>⚡ 어휘 매칭 시작</button>
+            <button class="btn btn-primary" onclick="closeStagePreview(); startPart5Quiz('${s.id}')" ${s.questions.length ? '' : 'disabled'}>🎯 Part 5 시작</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- 1. SRS Flashcards (1 -> 2 -> 3 Day Sprint) ----------
+    function getTodayStr(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function getDueSRSWords(allVocab) {
+      const today = getTodayStr(0);
+      const srs = state.srs || {};
+      return allVocab.filter((v) => {
+        const rec = srs[v.word];
+        return !rec || rec.dueDate <= today;
+      });
+    }
+
+    function startSRSFlashcards() {
+      const sets = getAllSets();
+      const allVocab = [];
+      for (const s of sets) {
+        for (const v of s.vocab) allVocab.push({ ...v, setTitle: `Day ${s.dayNum || '?'} (${s.date})` });
+      }
+      let due = getDueSRSWords(allVocab);
+      if (!due.length) {
+        due = [...allVocab].sort(() => Math.random() - 0.5).slice(0, 15);
+        showToast('오늘 예정된 복습을 모두 마쳐 랜덤 15단어로 복습합니다!');
+      } else {
+        due = due.sort((a, b) => (state.starredWords[b.word] ? 1 : 0) - (state.starredWords[a.word] ? 1 : 0)).slice(0, 20);
+      }
+      activeQuiz = {
+        mode: 'srs',
+        title: '🧠 망각방지 플래시카드 (1→2→3일)',
+        queue: due,
+        flipped: false,
+        reviewed: 0
+      };
+      enterArena();
+      renderSRSCard();
+    }
+
+    function flipSRSCard() {
+      if (!activeQuiz || activeQuiz.mode !== 'srs') return;
+      activeQuiz.flipped = !activeQuiz.flipped;
+      renderSRSCard();
+    }
+
+    function rateSRSCard(days) {
+      const qz = activeQuiz;
+      if (!qz || qz.mode !== 'srs') return;
+      const card = qz.queue.shift();
+      if (!state.srs) state.srs = {};
+
+      if (days === 0) {
+        // Re-queue into current session
+        qz.queue.push(card);
+        state.srs[card.word] = { intervalDays: 0, dueDate: getTodayStr(0), reviews: (state.srs[card.word]?.reviews || 0) + 1 };
+        sfxWrong();
+      } else {
+        state.srs[card.word] = { intervalDays: days, dueDate: getTodayStr(days), reviews: (state.srs[card.word]?.reviews || 0) + 1 };
+        qz.reviewed++;
+        state.xp += 20;
+        sfxCorrect(2);
+      }
+      markTodayStreak();
+      saveState();
+
+      if (!qz.queue.length) {
+        sfxClear();
+        document.getElementById('arenaView').innerHTML = `
+          <div class="arena">
+            <div class="result-hero">
+              <div class="result-rank rank-S">DONE!</div>
+              <h2 style="font-size:22px;font-weight:800;">오늘의 망각방지 복습 완료!</h2>
+              <p style="color:var(--muted);font-size:13px;margin-top:6px;">총 ${qz.reviewed}개 단어 스케줄링 완료 · +${qz.reviewed * 20} XP 획득</p>
+            </div>
+            <div style="display:flex;justify-content:center;gap:10px;">
+              <button class="btn btn-primary" onclick="exitArena()">단어장으로 돌아가기</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+      qz.flipped = false;
+      renderSRSCard();
+    }
+
+    function renderSRSCard() {
+      const qz = activeQuiz;
+      const card = qz.queue[0];
+      const rec = (state.srs || {})[card.word];
+      document.getElementById('arenaView').innerHTML = `
+        <div class="arena">
+          <div class="arena-hud">
+            <div class="hud-group">
+              <button class="btn btn-sm" onclick="exitArena()">← 나가기</button>
+              <span style="font-weight:800;font-size:14px;">${escapeHtml(qz.title)}</span>
+            </div>
+            <div class="hud-group">
+              <span class="hud-pill">남은 카드 ${qz.queue.length}개</span>
+              <span class="hud-pill">완료 ${qz.reviewed}개</span>
+            </div>
+          </div>
+
+          <div style="background:var(--bg-soft);border:1.5px solid var(--border);border-radius:16px;padding:34px 22px;text-align:center;margin-bottom:18px;">
+            <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">${escapeHtml(card.setTitle)} · ${escapeHtml(card.pos)} ${rec ? `· 이전 간격 ${rec.intervalDays}일` : '· 신규'}</div>
+            <div style="font-size:34px;font-weight:900;color:var(--accent);letter-spacing:-0.02em;">${escapeHtml(card.word)}</div>
+            <div style="margin-top:12px;">
+              <button class="btn btn-sm" onclick="speakText('${escapeHtml(card.word).replace(/'/g, "\\'")}. ${escapeHtml(card.example).replace(/'/g, "\\'")}')">🔊 발음 · 예문 듣기</button>
+            </div>
+
+            ${qz.flipped ? `
+              <div style="margin-top:22px;padding-top:18px;border-top:1px dashed var(--border);">
+                <div style="font-size:22px;font-weight:800;color:var(--gold);margin-bottom:8px;">${escapeHtml(card.meaning)}</div>
+                <div style="font-size:14px;color:var(--text);margin-bottom:4px;"><em>${escapeHtml(card.collocation)}</em></div>
+                <div style="font-size:13px;color:var(--muted);">${escapeHtml(card.example)}</div>
+              </div>
+            ` : `
+              <div style="margin-top:24px;">
+                <button class="btn btn-primary" onclick="flipSRSCard()">👀 뜻 & 짝 표현 확인하기</button>
+              </div>
+            `}
+          </div>
+
+          ${qz.flipped ? `
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;">
+              <button class="btn btn-danger" onclick="rateSRSCard(0)">😵 몰라요 (오늘 다시)</button>
+              <button class="btn" style="border-color:var(--warning);color:var(--warning);" onclick="rateSRSCard(1)">🤔 애매해요 (1일 뒤)</button>
+              <button class="btn btn-accent" onclick="rateSRSCard(2)">🙂 알아요 (2일 뒤)</button>
+              <button class="btn btn-primary" onclick="rateSRSCard(3)">😎 완벽해요 (3일 뒤)</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // ---------- 2. Collocation Blank Quiz ----------
+    function startCollocationQuiz(stageId = null) {
+      const sets = getAllSets();
+      let pool = [];
+      for (const s of sets) {
+        if (stageId && s.id !== stageId) continue;
+        for (const v of s.vocab) {
+          if (v.example && v.word) pool.push(v);
+        }
+      }
+      if (pool.length < 4) {
+        showToast('퀴즈를 만들 단어가 부족합니다 (최소 4개 필요).');
+        return;
+      }
+      const chosen = [...pool].sort(() => Math.random() - 0.5).slice(0, 10);
+      const items = chosen.map((v, idx) => {
+        const regex = new RegExp(`\\b(${v.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[a-z]*)\\b`, 'i');
+        const match = v.example.match(regex);
+        const targetForm = match ? match[1] : v.word;
+        const blanked = match ? v.example.replace(regex, '-------') : `${v.example} (뜻: ${v.meaning})`;
+        const distractors = pool.filter((x) => x.word !== v.word).sort(() => Math.random() - 0.5).slice(0, 3).map((x) => x.word);
+        const optsArr = [targetForm, ...distractors].sort(() => Math.random() - 0.5);
+        const keys = ['A', 'B', 'C', 'D'];
+        const options = {};
+        let answer = 'A';
+        optsArr.forEach((txt, i) => {
+          options[keys[i]] = txt;
+          if (txt === targetForm) answer = keys[i];
+        });
+        return {
+          num: idx + 1,
+          prompt: blanked,
+          meaningHint: v.meaning,
+          collocation: v.collocation,
+          fullExample: v.example,
+          options,
+          answer,
+          answerText: targetForm
+        };
+      });
+
+      activeQuiz = {
+        mode: 'collocation',
+        title: '🔗 짝 표현(Collocation) 빈칸 퀴즈',
+        items,
+        index: 0,
+        combo: 0,
+        maxCombo: 0,
+        score: 0,
+        correctCount: 0,
+        answered: false,
+        elapsedSec: 0,
+        goalSeconds: 150
+      };
+      enterArena();
+      startPart5Timer();
+      renderCollocQuestion();
+    }
+
+    function renderCollocQuestion() {
+      const qz = activeQuiz;
+      const item = qz.items[qz.index];
+      const pct = Math.round((qz.index / qz.items.length) * 100);
+      const formattedPrompt = formatRich(item.prompt).replace(/-------/g, '<span class="blank-chip">?</span>');
+
+      document.getElementById('arenaView').innerHTML = `
+        <div class="arena">
+          <div class="arena-hud">
+            <div class="hud-group">
+              <button class="btn btn-sm" onclick="exitArena()">← 나가기</button>
+              <span style="font-weight:800;font-size:14px;">${escapeHtml(qz.title)}</span>
+            </div>
+            <div class="hud-group">
+              <span class="hud-pill ${qz.combo >= 2 ? 'combo-hot' : ''}">🔥 ${qz.combo} COMBO</span>
+              <span class="hud-pill" id="hudScore">⭐ ${qz.score}점</span>
+              <span class="hud-pill" id="hudTimer">⏱ ${formatTime(qz.elapsedSec)}</span>
+            </div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="q-number">COLLOCATION ${qz.index + 1} / ${qz.items.length} · 힌트 뜻: ${escapeHtml(item.meaningHint)}</div>
+          <div class="q-prompt">${formattedPrompt}</div>
+          <div class="options-list">
+            ${['A', 'B', 'C', 'D'].map((k) => `
+              <button class="opt-btn" id="opt-${k}" onclick="selectCollocOption('${k}')">
+                <span class="opt-key">${k}</span>
+                <span>${escapeHtml(item.options[k])}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="feedbackSlot"></div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button class="btn btn-primary" id="nextBtn" style="display:none;" onclick="nextCollocQuestion()">
+              ${qz.index + 1 < qz.items.length ? '다음 문제 →' : '결과 확인 🏆'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectCollocOption(chosen) {
+      const qz = activeQuiz;
+      if (!qz || qz.answered) return;
+      qz.answered = true;
+      const item = qz.items[qz.index];
+      const ok = chosen === item.answer;
+      ['A', 'B', 'C', 'D'].forEach((k) => {
+        const btn = document.getElementById(`opt-${k}`);
+        btn.disabled = true;
+        if (k === item.answer) btn.classList.add('correct');
+        else if (k === chosen && !ok) btn.classList.add('wrong');
+      });
+      if (ok) {
+        qz.combo++;
+        if (qz.combo > qz.maxCombo) qz.maxCombo = qz.combo;
+        qz.correctCount++;
+        qz.score += 100 + Math.min(qz.combo, 5) * 20;
+        sfxCorrect(qz.combo);
+      } else {
+        qz.combo = 0;
+        sfxWrong();
+      }
+      document.getElementById('hudScore').textContent = `⭐ ${qz.score}점`;
+      document.getElementById('feedbackSlot').innerHTML = `
+        <div class="feedback-box ${ok ? 'ok' : 'bad'}">
+          <div class="feedback-title">${ok ? '✅ 정답!' : `❌ 정답: (${item.answer}) ${escapeHtml(item.answerText)}`}</div>
+          <div>짝 표현: <strong>${escapeHtml(item.collocation)}</strong><br/>예문: ${escapeHtml(item.fullExample)} <button class="btn btn-sm" style="margin-left:6px;" onclick="speakText('${escapeHtml(item.fullExample).replace(/'/g, "\\'")}')">🔊</button></div>
+        </div>
+      `;
+      document.getElementById('nextBtn').style.display = 'inline-flex';
+    }
+
+    function nextCollocQuestion() {
+      const qz = activeQuiz;
+      if (qz.index + 1 < qz.items.length) {
+        qz.index++;
+        qz.answered = false;
+        renderCollocQuestion();
+      } else {
+        stopTimers();
+        const accuracy = Math.round((qz.correctCount / qz.items.length) * 100);
+        const rank = getRank(accuracy);
+        state.xp += qz.score;
+        markTodayStreak();
+        saveState();
+        sfxClear();
+        document.getElementById('arenaView').innerHTML = `
+          <div class="arena">
+            <div class="result-hero">
+              <div class="result-rank rank-${rank}">${rank}</div>
+              <h2 style="font-size:22px;font-weight:800;">짝 표현 퀴즈 완료!</h2>
+              <p style="color:var(--muted);font-size:13px;margin-top:4px;">정답률 ${accuracy}% (${qz.correctCount}/${qz.items.length}) · +${qz.score} XP</p>
+            </div>
+            <div style="display:flex;justify-content:center;gap:10px;">
+              <button class="btn" onclick="exitArena()">단어장으로</button>
+              <button class="btn btn-accent" onclick="startCollocationQuiz()">🔄 새 문제 10개 풀기</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // ---------- 3. Part 5 3-Second Structure Hint ----------
+    function showPart5Hint() {
+      const qz = activeQuiz;
+      if (!qz) return;
+      const q = qz.items[qz.index].question;
+      const slot = document.getElementById('hintSlot');
+      if (!slot) return;
+
+      const words = q.prompt.split(/\s+/);
+      const bIdx = words.findIndex((w) => w.includes('-------'));
+      const before = bIdx > 0 ? words.slice(Math.max(0, bIdx - 2), bIdx).join(' ') : '(문두)';
+      const after = bIdx >= 0 && bIdx < words.length - 1 ? words.slice(bIdx + 1, bIdx + 3).join(' ') : '(문말)';
+
+      const exp = q.explanation || '';
+      let clue = '빈칸 앞뒤 2단어 덩어리(청크)의 품사·호응을 확인하세요.';
+      if (/명사|소유격|관사|전치사/.test(exp)) clue = '품사/자리 판별! 빈칸 앞(전치사/관사/소유격)과 뒤 명사 여부만 보세요.';
+      else if (/대명사|재귀/.test(exp)) clue = '대명사 격/수일치! 주어와 목적어가 같은지, 가리키는 명사가 단/복수인지 보세요.';
+      else if (/수일치|단수|복수/.test(exp)) clue = '수일치 핵심! 전치사구 앞의 진짜 주어(단수/복수)와 시제를 확인하세요.';
+      else if (/시제|수동|능동|자동사/.test(exp)) clue = '동사 시제·태! 시간 부사구 단서와 빈칸 뒤 목적어 유무를 3초 안에 체크하세요.';
+      else if (/부정사|동명사|분사/.test(exp)) clue = '준동사 패턴! 앞 동사가 toV/V-ing 중 무엇을 취하는지, 수식 명사와 능동/수동인지 보세요.';
+
+      slot.innerHTML = `
+        <div class="feedback-box" style="border-color:var(--accent);margin-bottom:12px;padding:10px 14px;font-size:13px;">
+          <div><strong>💡 3초 단서 구간:</strong> <code>${escapeHtml(before)}</code> [ <strong>?</strong> ] <code>${escapeHtml(after)}</code></div>
+          <div style="color:var(--accent);margin-top:4px;">${escapeHtml(clue)}</div>
+        </div>
+      `;
+    }
+
+    // ---------- 4. Weakness Analytics & Focused Drill ----------
+    function classifyQuestionCategory(q, setTitle = '') {
+      const text = `${q.explanation || ''} ${setTitle}`;
+      if (/수일치|Each of|One of|Most of|number of|Neither/.test(text)) return '수일치';
+      if (/대명사|재귀|소유격|목적격|Those who/.test(text)) return '대명사';
+      if (/명사 자리|사람 명사|추상명사/.test(text)) return '명사 자리';
+      if (/시제|수동태|수동|능동|자동사|현재완료|미래완료/.test(text)) return '동사 시제·태';
+      if (/부정사|동명사|분사|준동사/.test(text)) return '준동사 (toV/V-ing/분사)';
+      return '기타 문법·어휘';
+    }
+
+    function recordGrammarStat(q, setTitle, isCorrect) {
+      if (!state.grammarStats) state.grammarStats = {};
+      const cat = classifyQuestionCategory(q, setTitle);
+      if (!state.grammarStats[cat]) state.grammarStats[cat] = { correct: 0, total: 0 };
+      state.grammarStats[cat].total++;
+      if (isCorrect) state.grammarStats[cat].correct++;
+      saveState();
+    }
+
+    function renderWeaknessReport() {
+      const stats = Object.entries(state.grammarStats || {}).map(([cat, s]) => ({
+        cat,
+        correct: s.correct,
+        total: s.total,
+        acc: Math.round((s.correct / s.total) * 100)
+      })).sort((a, b) => a.acc - b.acc);
+
+      if (!stats.length) {
+        return `
+          <div class="strategy-banner" style="margin-bottom:18px;">
+            <div style="font-weight:800;font-size:15px;">📊 약점 문법 자동 분석</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px;">Part 5 문제를 풀면 유형별 정답률과 약점 TOP 3가 자동으로 집계됩니다.</div>
+          </div>
+        `;
+      }
+
+      const weakest = stats[0];
+      return `
+        <div class="strategy-banner" style="margin-bottom:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <div>
+              <div style="font-weight:800;font-size:15px;">📊 유형별 정답률 & 약점 분석</div>
+              <div style="font-size:12px;color:var(--muted);">가장 약한 유형: <strong style="color:#fca5a5;">${escapeHtml(weakest.cat)} (${weakest.acc}%)</strong></div>
+            </div>
+            <button class="btn btn-sm btn-primary" onclick="startWeaknessDrill('${escapeHtml(weakest.cat)}')">🎯 '${escapeHtml(weakest.cat)}' 집중 공략</button>
+          </div>
+          <div style="display:grid;gap:8px;">
+            ${stats.map((st) => `
+              <div style="display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:10px;font-size:12px;">
+                <span style="font-weight:700;">${escapeHtml(st.cat)}</span>
+                <div class="progress-bar" style="margin-bottom:0;height:8px;">
+                  <div class="progress-fill" style="width:${st.acc}%;background:${st.acc >= 80 ? 'var(--success)' : (st.acc >= 60 ? 'var(--warning)' : 'var(--danger)')};"></div>
+                </div>
+                <span style="text-align:right;color:var(--muted);">${st.acc}% (${st.correct}/${st.total})</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function startWeaknessDrill(category) {
+      const sets = getAllSets();
+      const matched = [];
+      for (const s of sets) {
+        for (const q of s.questions) {
+          if (classifyQuestionCategory(q, s.title) === category) {
+            matched.push({ qKey: `${s.id}#${q.num}`, setId: s.id, setTitle: s.title, question: q });
+          }
+        }
+      }
+      if (!matched.length) {
+        showToast('해당 유형의 문제를 찾지 못했습니다.');
+        return;
+      }
+      activeQuiz = {
+        mode: 'weakness',
+        setId: 'weakness',
+        title: `🎯 약점 집중 공략: ${category}`,
+        goalSeconds: matched.length * 22,
+        elapsedSec: 0,
+        index: 0,
+        combo: 0,
+        maxCombo: 0,
+        score: 0,
+        correctCount: 0,
+        answered: false,
+        items: matched,
+        missedInRun: []
+      };
+      enterArena();
+      startPart5Timer();
+      renderPart5Question();
+    }
+
+    // ---------- 5. Hands-Free Auto Word Player (Video Mode) ----------
+    let hfWakeLock = null;
+    let hfToken = 0;
+    let hfTimeoutId = null;
+
+    async function requestWakeLock() {
+      try {
+        if ('wakeLock' in navigator && !hfWakeLock) {
+          hfWakeLock = await navigator.wakeLock.request('screen');
+        }
+      } catch (e) {}
+    }
+
+    function releaseWakeLock() {
+      try {
+        if (hfWakeLock) {
+          hfWakeLock.release();
+          hfWakeLock = null;
+        }
+      } catch (e) {}
+    }
+
+    function stopHandsFree() {
+      hfToken++;
+      if (hfTimeoutId) {
+        clearTimeout(hfTimeoutId);
+        hfTimeoutId = null;
+      }
+      stopTTS();
+      releaseWakeLock();
+    }
+
+    function buildHandsFreePool(scope) {
+      const sets = getAllSets();
+      const all = [];
+      for (const s of sets) {
+        for (const v of s.vocab) {
+          all.push({ ...v, setId: s.id, setTitle: `Day ${s.dayNum || '?'} (${s.date})` });
+        }
+      }
+      if (scope === 'starred') {
+        const starred = all.filter((v) => state.starredWords[v.word]);
+        return starred.length ? starred : all;
+      }
+      if (scope && scope !== 'all') {
+        const bySet = all.filter((v) => v.setId === scope);
+        if (bySet.length) return bySet;
+      }
+      return all;
+    }
+
+    function startHandsFreePlayer(scope = 'all') {
+      const pool = buildHandsFreePool(scope);
+      if (!pool.length) {
+        showToast('재생할 단어가 없습니다.');
+        return;
+      }
+      activeQuiz = {
+        mode: 'handsfree',
+        title: '🎬 핸즈프리 자동 단어 플레이어',
+        scope,
+        items: pool,
+        index: 0,
+        playing: false,
+        phase: 0, // 0: word, 1: meaning+collocation, 2: example
+        includeExample: true,
+        loop: true,
+        hideMeaningFirst: true,
+        speed: Number(state.ttsSpeed || 1.0)
+      };
+      enterArena();
+      renderHandsFreePlayer();
+    }
+
+    function setHandsFreeOption(key, val) {
+      const qz = activeQuiz;
+      if (!qz || qz.mode !== 'handsfree') return;
+      const wasPlaying = qz.playing;
+      if (wasPlaying) {
+        qz.playing = false;
+        stopHandsFree();
+      }
+      qz[key] = val;
+      if (key === 'scope') {
+        qz.items = buildHandsFreePool(val);
+        qz.index = 0;
+        qz.phase = 0;
+      }
+      renderHandsFreePlayer();
+    }
+
+    function toggleHandsFreePlay() {
+      const qz = activeQuiz;
+      if (!qz || qz.mode !== 'handsfree') return;
+      if (qz.playing) {
+        qz.playing = false;
+        stopHandsFree();
+        renderHandsFreePlayer();
+      } else {
+        qz.playing = true;
+        requestWakeLock();
+        runHandsFreeCurrentCard();
+      }
+    }
+
+    function handsFreeStep(delta) {
+      const qz = activeQuiz;
+      if (!qz || qz.mode !== 'handsfree') return;
+      const wasPlaying = qz.playing;
+      stopHandsFree();
+      qz.index = (qz.index + delta + qz.items.length) % qz.items.length;
+      qz.phase = 0;
+      if (wasPlaying) {
+        qz.playing = true;
+        requestWakeLock();
+        runHandsFreeCurrentCard();
+      } else {
+        renderHandsFreePlayer();
+      }
+    }
+
+    function speakSingleAsync(text, langPrefix, rate, myToken) {
+      return new Promise((resolve) => {
+        if (myToken !== hfToken || !('speechSynthesis' in window)) {
+          resolve();
+          return;
+        }
+        const voices = window.speechSynthesis.getVoices() || [];
+        const matchedVoice = voices.find((v) => (v.lang || '').toLowerCase().startsWith(langPrefix.toLowerCase()));
+        if (langPrefix.startsWith('ko') && !matchedVoice) {
+          // Fallback pause if Korean TTS voice is unavailable on device
+          hfTimeoutId = setTimeout(resolve, 1600);
+          return;
+        }
+        const utt = new SpeechSynthesisUtterance(text);
+        if (matchedVoice) {
+          utt.voice = matchedVoice;
+          utt.lang = matchedVoice.lang;
+        } else {
+          utt.lang = langPrefix;
+        }
+        utt.rate = rate;
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          resolve();
+        };
+        utt.onend = done;
+        utt.onerror = done;
+        window.speechSynthesis.speak(utt);
+        // Safety fallback timer in case mobile speechSynthesis hangs
+        hfTimeoutId = setTimeout(done, 12000);
+      });
+    }
+
+    function waitMsAsync(ms, myToken) {
+      return new Promise((resolve) => {
+        if (myToken !== hfToken) { resolve(); return; }
+        hfTimeoutId = setTimeout(resolve, ms);
+      });
+    }
+
+    async function runHandsFreeCurrentCard() {
+      const qz = activeQuiz;
+      if (!qz || qz.mode !== 'handsfree' || !qz.playing) return;
+      hfToken++;
+      const myToken = hfToken;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      const item = qz.items[qz.index];
+      const rate = Number(qz.speed || 1.0);
+
+      // Phase 0: English word x2 + 1.2s recall pause
+      qz.phase = 0;
+      renderHandsFreePlayer();
+      await speakSingleAsync(item.word, state.ttsAccent === 'en-GB' ? 'en-GB' : 'en-US', rate, myToken);
+      if (myToken !== hfToken) return;
+      await waitMsAsync(450, myToken);
+      if (myToken !== hfToken) return;
+      await speakSingleAsync(item.word, state.ttsAccent === 'en-GB' ? 'en-GB' : 'en-US', rate, myToken);
+      if (myToken !== hfToken) return;
+      await waitMsAsync(1100, myToken);
+      if (myToken !== hfToken) return;
+
+      // Phase 1: Korean meaning + collocation
+      qz.phase = 1;
+      renderHandsFreePlayer();
+      await speakSingleAsync(item.meaning, 'ko', Math.min(rate + 0.05, 1.2), myToken);
+      if (myToken !== hfToken) return;
+      if (item.collocation) {
+        await waitMsAsync(300, myToken);
+        if (myToken !== hfToken) return;
+        await speakSingleAsync(item.collocation, state.ttsAccent === 'en-GB' ? 'en-GB' : 'en-US', rate, myToken);
+        if (myToken !== hfToken) return;
+      }
+
+      // Phase 2: Example sentence (if enabled)
+      if (qz.includeExample && item.example) {
+        await waitMsAsync(450, myToken);
+        if (myToken !== hfToken) return;
+        qz.phase = 2;
+        renderHandsFreePlayer();
+        await speakSingleAsync(item.example, state.ttsAccent === 'en-GB' ? 'en-GB' : 'en-US', rate, myToken);
+        if (myToken !== hfToken) return;
+      }
+
+      await waitMsAsync(900, myToken);
+      if (myToken !== hfToken || !qz.playing) return;
+
+      // Advance to next word
+      if (qz.index + 1 < qz.items.length) {
+        qz.index++;
+        runHandsFreeCurrentCard();
+      } else if (qz.loop) {
+        qz.index = 0;
+        runHandsFreeCurrentCard();
+      } else {
+        qz.playing = false;
+        releaseWakeLock();
+        renderHandsFreePlayer();
+        showToast('재생을 완료했습니다!');
+      }
+    }
+
+    function renderHandsFreePlayer() {
+      const qz = activeQuiz;
+      if (!qz || qz.mode !== 'handsfree') return;
+      const item = qz.items[qz.index];
+      const sets = getAllSets();
+      const pct = Math.round(((qz.index + 1) / qz.items.length) * 100);
+      const showMeaning = !qz.hideMeaningFirst || qz.phase >= 1 || !qz.playing;
+      const phaseLabels = ['1️⃣ 영단어 듣기 (뜻 떠올리기)', '2️⃣ 뜻 · 짝 표현 확인', '3️⃣ 예문으로 문맥 익히기'];
+
+      document.getElementById('arenaView').innerHTML = `
+        <div class="arena">
+          <div class="arena-hud">
+            <div class="hud-group">
+              <button class="btn btn-sm" onclick="exitArena()">← 나가기</button>
+              <span style="font-weight:800;font-size:14px;">${escapeHtml(qz.title)}</span>
+            </div>
+            <div class="hud-group">
+              <span class="hud-pill">${qz.index + 1} / ${qz.items.length}</span>
+              <span class="hud-pill" style="color:var(--accent);">${qz.playing ? phaseLabels[qz.phase] : '⏸ 일시정지'}</span>
+            </div>
+          </div>
+
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+          <div class="lc-controls" style="justify-content:space-between;margin-bottom:16px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <select class="lc-select" onchange="setHandsFreeOption('scope', this.value)">
+                <option value="all" ${qz.scope === 'all' ? 'selected' : ''}>전체 누적 단어</option>
+                <option value="starred" ${qz.scope === 'starred' ? 'selected' : ''}>★ 별표 단어만</option>
+                ${sets.map((s) => `<option value="${s.id}" ${qz.scope === s.id ? 'selected' : ''}>Day ${s.dayNum || '?'} (${s.date})</option>`).join('')}
+              </select>
+              <select class="lc-select" onchange="setHandsFreeOption('speed', Number(this.value))">
+                <option value="0.85" ${qz.speed == 0.85 ? 'selected' : ''}>0.85x</option>
+                <option value="1" ${qz.speed == 1 ? 'selected' : ''}>1.0x</option>
+                <option value="1.15" ${qz.speed == 1.15 ? 'selected' : ''}>1.15x</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);">
+              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                <input type="checkbox" ${qz.includeExample ? 'checked' : ''} onchange="setHandsFreeOption('includeExample', this.checked)" /> 예문 포함
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                <input type="checkbox" ${qz.loop ? 'checked' : ''} onchange="setHandsFreeOption('loop', this.checked)" /> 무한 반복
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                <input type="checkbox" ${qz.hideMeaningFirst ? 'checked' : ''} onchange="setHandsFreeOption('hideMeaningFirst', this.checked)" /> 뜻 1.5초 뒤 공개
+              </label>
+            </div>
+          </div>
+
+          <div style="background:radial-gradient(circle at top, #1d2956, #111833);border:1.5px solid ${qz.playing ? 'var(--accent)' : 'var(--border)'};border-radius:20px;padding:38px 20px;text-align:center;min-height:270px;display:flex;flex-direction:column;justify-content:center;gap:12px;">
+            <div style="font-size:12px;color:var(--muted);">${escapeHtml(item.setTitle)} · ${escapeHtml(item.pos)}</div>
+            <div style="font-size:clamp(30px, 6vw, 46px);font-weight:900;color:var(--text);letter-spacing:-0.02em;">${escapeHtml(item.word)}</div>
+
+            ${showMeaning ? `
+              <div style="font-size:clamp(20px, 4vw, 26px);font-weight:800;color:var(--gold);margin-top:4px;">${escapeHtml(item.meaning)}</div>
+              <div style="font-size:15px;color:var(--accent);font-weight:700;"><em>${escapeHtml(item.collocation)}</em></div>
+              ${qz.includeExample ? `<div style="font-size:14px;color:var(--muted);max-width:620px;margin:4px auto 0;line-height:1.5;">${escapeHtml(item.example)}</div>` : ''}
+            ` : `
+              <div style="font-size:16px;color:var(--muted);margin-top:8px;">💭 뜻을 먼저 떠올려 보세요...</div>
+            `}
+          </div>
+
+          <div style="display:flex;justify-content:center;gap:12px;margin-top:18px;flex-wrap:wrap;">
+            <button class="btn" style="padding:12px 18px;font-size:15px;" onclick="handsFreeStep(-1)">⏮ 이전</button>
+            <button class="btn ${qz.playing ? 'btn-danger' : 'btn-primary'}" style="padding:12px 28px;font-size:16px;" onclick="toggleHandsFreePlay()">
+              ${qz.playing ? '⏸ 일시정지' : '▶ 자동 재생 시작'}
+            </button>
+            <button class="btn" style="padding:12px 18px;font-size:15px;" onclick="handsFreeStep(1)">⏭ 다음</button>
+          </div>
+          <div style="text-align:center;font-size:11.5px;color:var(--muted);margin-top:10px;">
+            💡 재생 중에는 화면 꺼짐 방지(Wake Lock)가 자동 작동합니다. (예문 ON: 단어당 약 9초 / OFF: 약 5초)
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- Boot ----------
+    function renderAll() {
+      renderSoundBtn();
+      renderStats();
+      renderTabContent();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
