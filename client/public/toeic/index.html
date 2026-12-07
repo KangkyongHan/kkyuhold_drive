@@ -1122,15 +1122,22 @@
           const pos = cells[2].trim();
           const meaning = cells[3].trim();
           const extra = cells[4].trim();
-          let collocation = '', example = '';
+          let collocation = '', example = '', exampleKo = cells.length >= 6 ? cells[5].trim() : '';
           if (extra.includes('/')) {
             const idx = extra.indexOf('/');
             collocation = extra.slice(0, idx).replace(/\*/g, '').trim();
-            example = extra.slice(idx + 1).trim();
+            const rest = extra.slice(idx + 1).trim();
+            if (!exampleKo && rest.includes(' / ')) {
+              const koIdx = rest.lastIndexOf(' / ');
+              example = rest.slice(0, koIdx).trim();
+              exampleKo = rest.slice(koIdx + 3).trim();
+            } else {
+              example = rest;
+            }
           } else {
             example = extra;
           }
-          vocab.push({ num: Number(cells[0]), word, pos, meaning, collocation, example });
+          vocab.push({ num: Number(cells[0]), word, pos, meaning, collocation, example, exampleKo });
         }
       }
 
@@ -1428,7 +1435,7 @@
                 <span class="vocab-pos">${escapeHtml(v.pos)} · ${escapeHtml(v.setTitle)}</span>
               </div>
               <div class="vocab-meaning">${escapeHtml(v.meaning)}</div>
-              <div class="vocab-ex"><em>${escapeHtml(v.collocation)}</em> — ${escapeHtml(v.example)}</div>
+              <div class="vocab-ex"><em>${escapeHtml(v.collocation)}</em> — ${escapeHtml(v.example)}${v.exampleKo ? `<div style="font-size:12px;color:var(--muted);margin-top:2px;">${escapeHtml(v.exampleKo)}</div>` : ''}</div>
             </div>
             <div style="display:flex;gap:6px;flex-shrink:0;">
               <button class="star-btn" title="발음 듣기" onclick="speakText('${escapeHtml(v.word).replace(/'/g, "\\'")}. ${escapeHtml(v.example).replace(/'/g, "\\'")}')">🔊</button>
@@ -2612,7 +2619,7 @@
                   <span class="vocab-pos">${escapeHtml(v.pos)}</span>
                 </div>
                 <div class="vocab-meaning">${escapeHtml(v.meaning)}</div>
-                <div class="vocab-ex"><em>${escapeHtml(v.collocation)}</em> — ${escapeHtml(v.example)}</div>
+                <div class="vocab-ex"><em>${escapeHtml(v.collocation)}</em> — ${escapeHtml(v.example)}${v.exampleKo ? `<div style="font-size:12px;color:var(--muted);margin-top:2px;">${escapeHtml(v.exampleKo)}</div>` : ''}</div>
               </div>
               <button class="star-btn" title="발음 듣기" onclick="speakText('${escapeHtml(v.word).replace(/'/g, "\\'")}. ${escapeHtml(v.example).replace(/'/g, "\\'")}')">🔊</button>
             </div>
@@ -2784,6 +2791,7 @@
                 <div style="font-size:22px;font-weight:800;color:var(--gold);margin-bottom:8px;">${escapeHtml(card.meaning)}</div>
                 <div style="font-size:14px;color:var(--text);margin-bottom:4px;"><em>${escapeHtml(card.collocation)}</em></div>
                 <div style="font-size:13px;color:var(--muted);">${escapeHtml(card.example)}</div>
+                ${card.exampleKo ? `<div style="font-size:12px;color:var(--muted);margin-top:4px;">${escapeHtml(card.exampleKo)}</div>` : ''}
               </div>
             ` : `
               <div style="margin-top:24px;">
@@ -2839,6 +2847,7 @@
           meaningHint: v.meaning,
           collocation: v.collocation,
           fullExample: v.example,
+          exampleKo: v.exampleKo || '',
           options,
           answer,
           answerText: targetForm
@@ -2929,7 +2938,7 @@
       document.getElementById('feedbackSlot').innerHTML = `
         <div class="feedback-box ${ok ? 'ok' : 'bad'}">
           <div class="feedback-title">${ok ? '✅ 정답!' : `❌ 정답: (${item.answer}) ${escapeHtml(item.answerText)}`}</div>
-          <div>짝 표현: <strong>${escapeHtml(item.collocation)}</strong><br/>예문: ${escapeHtml(item.fullExample)} <button class="btn btn-sm" style="margin-left:6px;" onclick="speakText('${escapeHtml(item.fullExample).replace(/'/g, "\\'")}')">🔊</button></div>
+          <div>짝 표현: <strong>${escapeHtml(item.collocation)}</strong><br/>예문: ${escapeHtml(item.fullExample)} <button class="btn btn-sm" style="margin-left:6px;" onclick="speakText('${escapeHtml(item.fullExample).replace(/'/g, "\\'")}')">🔊</button>${item.exampleKo ? `<div style="margin-top:4px;color:var(--muted);">해석: ${escapeHtml(item.exampleKo)}</div>` : ''}</div>
         </div>
       `;
       document.getElementById('nextBtn').style.display = 'inline-flex';

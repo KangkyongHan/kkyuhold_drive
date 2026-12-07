@@ -21,7 +21,8 @@
     "dev:all": "concurrently \"npm run start:dev\" \"npm run dev --prefix client\"",
     "build:client": "npm run build --prefix client",
     "start:all": "concurrently \"npm run start:dev\" \"npm run start --prefix client\"",
-    "get:google-token": "node scripts/get-google-token.js"
+    "get:google-token": "node scripts/get-google-token.js",
+    "toeic:sync": "node scripts/sync-toeic-data.mjs"
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",
