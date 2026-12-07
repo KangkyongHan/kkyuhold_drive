@@ -55,7 +55,8 @@ export const useAuth = () => {
   };
 
   const logout = () => {
-    localStorage.clear();
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('user');
     setUser(null);
     router.push('/auth');
   };

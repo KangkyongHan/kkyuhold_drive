@@ -798,6 +798,7 @@
       font-size: 12px;
       font-weight: 800;
       color: var(--accent);
+
       margin: 14px 0 8px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -981,8 +982,8 @@
   <div class="toast" id="toast"></div>
   <div class="modal-backdrop" id="previewModal" style="display:none;" onclick="if(event.target===this) closeStagePreview()"></div>
 
-  <script src="./data.js"></script>
-  <script src="./guide_and_lc_data.js"></script>
+  <script src="/toeic/data.js"></script>
+  <script src="/toeic/guide_and_lc_data.js"></script>
   <script>
     // ---------- Persistent State ----------
     const STORAGE_KEY = 'toeic620_arcade_v1';
@@ -1598,6 +1599,7 @@
         </div>
       `;
     }
+
 
     function selectOption(chosen) {
       const qz = activeQuiz;
@@ -2399,6 +2401,7 @@
       renderPart34Screen();
     }
 
+
     function submitPart34() {
       const qz = activeQuiz;
       if (!qz || qz.submitted) return;
@@ -3198,6 +3201,7 @@
       const wasPlaying = qz.playing;
       stopHandsFree();
       qz.index = (qz.index + delta + qz.items.length) % qz.items.length;
+
       qz.phase = 0;
       if (wasPlaying) {
         qz.playing = true;

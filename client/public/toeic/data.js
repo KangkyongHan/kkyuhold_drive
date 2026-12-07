@@ -798,6 +798,7 @@ window.TOEIC_QUIZ_DATA = {
         },
         {
           "num": 2,
+
           "prompt": "The maintenance supervisor ------- the factory's ventilation systems every Monday morning to ensure worker safety.",
           "options": {
             "A": "inspect",

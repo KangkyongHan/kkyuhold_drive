@@ -3,20 +3,26 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async rewrites() {
     const rawApiUrl = process.env.NEXT_PUBLIC_API_URL || '';
-    if (rawApiUrl && rawApiUrl.startsWith('http')) {
-      const cleanUrl = rawApiUrl.replace(/\/+$/, '');
-      const destination = cleanUrl.endsWith('/api') ? `${cleanUrl}/:path*` : `${cleanUrl}/api/:path*`;
-      return [
-        {
-          source: '/api/:path*',
-          destination,
-        },
-      ];
-    }
+    const apiDestination =
+      rawApiUrl && rawApiUrl.startsWith('http')
+        ? (() => {
+            const cleanUrl = rawApiUrl.replace(/\/+$/, '');
+            return cleanUrl.endsWith('/api') ? `${cleanUrl}/:path*` : `${cleanUrl}/api/:path*`;
+          })()
+        : 'http://127.0.0.1:4000/api/:path*';
+
     return [
       {
+        source: '/toeic',
+        destination: '/toeic/index.html',
+      },
+      {
+        source: '/toeic/',
+        destination: '/toeic/index.html',
+      },
+      {
         source: '/api/:path*',
-        destination: 'http://127.0.0.1:4000/api/:path*',
+        destination: apiDestination,
       },
     ];
   },
