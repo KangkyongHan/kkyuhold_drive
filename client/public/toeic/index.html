@@ -1151,7 +1151,7 @@
         const qStart = trimmed.match(/^\*\*(\d+)\.\*\*\s*(.+)$/);
         if (qStart) {
           if (currentQ) questions.push(currentQ);
-          currentQ = { num: Number(qStart[1]), prompt: qStart[2].trim(), options: {}, answer: '', answerText: '', explanation: '' };
+          currentQ = { num: Number(qStart[1]), prompt: qStart[2].trim(), options: {}, answer: '', answerText: '', translation: '', explanation: '' };
           continue;
         }
         const optMatch = trimmed.match(/^\(([A-D])\)\s*(.+)$/);
@@ -1168,6 +1168,12 @@
           activeNum = Number(ansMatch[1]);
           const q = questions.find((x) => x.num === activeNum);
           if (q) { q.answer = ansMatch[2]; q.answerText = ansMatch[3].trim(); }
+          continue;
+        }
+        const transMatch = trimmed.match(/^-\s*\*\*해석\*\*:\s*(.+)$/);
+        if (transMatch && activeNum !== null) {
+          const q = questions.find((x) => x.num === activeNum);
+          if (q) q.translation = transMatch[1].trim();
           continue;
         }
         const expMatch = trimmed.match(/^-\s*\*\*해설\*\*:\s*(.+)$/);
@@ -1399,6 +1405,7 @@
                   <div style="font-size:11px;color:var(--accent);font-weight:700;">${escapeHtml(w.setTitle)} · #${w.question.num}</div>
                   <div style="font-size:14px;font-weight:700;margin:4px 0;">${formatRich(w.question.prompt)}</div>
                   <div style="font-size:12px;color:var(--success);">정답: (${w.question.answer}) ${escapeHtml(w.question.answerText)}</div>
+                  ${w.question.translation ? `<div style="font-size:12px;color:var(--text);margin-top:4px;"><strong>해석:</strong> ${escapeHtml(w.question.translation)}</div>` : ''}
                   <div style="font-size:12px;color:var(--muted);margin-top:4px;">${formatRich(w.question.explanation)}</div>
                 </div>
               </div>
@@ -1650,6 +1657,7 @@
       fb.innerHTML = `
         <div class="feedback-box ${isCorrect ? 'ok' : 'bad'}">
           <div class="feedback-title">${isCorrect ? '✅ 정답입니다!' : `❌ 오답! 정답은 (${q.answer}) ${escapeHtml(q.answerText)}`}</div>
+          ${q.translation ? `<div style="margin-bottom:6px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.05);color:var(--text);"><strong>해석:</strong> ${escapeHtml(q.translation)}</div>` : ''}
           <div>${formatRich(q.explanation)}</div>
         </div>
       `;
@@ -2641,6 +2649,7 @@
               ${previewState.showAnswers ? `
                 <div class="feedback-box ok" style="margin-top:10px;margin-bottom:0;padding:10px 12px;font-size:13px;">
                   <div style="font-weight:800;">정답: (${q.answer}) ${escapeHtml(q.answerText || q.options[q.answer] || '')}</div>
+                  ${q.translation ? `<div style="margin-top:4px;color:var(--text);"><strong>해석:</strong> ${escapeHtml(q.translation)}</div>` : ''}
                   <div style="margin-top:4px;">${formatRich(q.explanation)}</div>
                 </div>
               ` : ''}

@@ -118,6 +118,7 @@ export function parseStudySheet(markdown, filename) {
         options: {},
         answer: '',
         answerText: '',
+        translation: '',
         explanation: '',
       };
       continue;
@@ -149,6 +150,13 @@ export function parseStudySheet(markdown, filename) {
         q.answer = ansMatch[2];
         q.answerText = ansMatch[3].trim();
       }
+      continue;
+    }
+
+    const transMatch = trimmed.match(/^-\s*\*\*해석\*\*:\s*(.+)$/);
+    if (transMatch && activeNum !== null) {
+      const q = questions.find((x) => x.num === activeNum);
+      if (q) q.translation = transMatch[1].trim();
       continue;
     }
 
